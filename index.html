@@ -2318,7 +2318,7 @@ function islScene(g,gm,tt){const{cx,cy,rx,ry}=gm,E=(x,y,a,b,f)=>{g.fillStyle=f;g
   for(let k=0;k<7;k++){const ph=(tt*.35+k*.31)%1;g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=2;g.beginPath();g.arc(isW*(.2+k*.11)+Math.sin(tt+k)*6,isH*.78-ph*isH*.7,3+k%3,0,7);g.stroke()}
   g.strokeStyle='#e8f6fb';g.lineWidth=8;g.strokeRect(4,4,isW-8,isH-8)}
  envGround(g);drawHomes(g,gm);
- for(const t of TOYS){if(tz(t)!=isZ||!isl.toys[t.id])continue;const p=toyPos(t,gm);g.fillStyle='rgba(255,255,255,.72)';g.strokeStyle='rgba(0,60,90,.3)';g.lineWidth=1.5;g.beginPath();g.arc(p.x,p.y+2*isSc,15*isSc,0,7);g.fill();g.stroke();const bn=toyBnc[t.id]>tt?Math.abs(Math.sin(tt*11))*9*isSc:0;emo(t.e,p.x,p.y-bn,26)}}
+ for(const t of TOYS){if(tz(t)!=isZ||!isl.toys[t.id])continue;const p=toyPos(t,gm);g.fillStyle='rgba(255,255,255,.72)';g.strokeStyle='rgba(0,60,90,.3)';g.lineWidth=1.5;g.beginPath();g.arc(p.x,p.y+2*isSc,23*isSc,0,7);g.fill();g.stroke();const bn=toyBnc[t.id]>tt?Math.abs(Math.sin(tt*11))*9*isSc:0;emo(t.e,p.x,p.y-bn,40)}}
 
 // ---- island time of day & season
 const ENV={t:-1,s:-1};try{localStorage.removeItem('sp.env')}catch(e){}
@@ -2367,7 +2367,7 @@ function islDraw(dt){const g=isG,gm=islGeo(),{cx,cy,rx,ry}=gm,tt=performance.now
   let mv=false;if(a.tx||a.ty){const dx=a.tx-a.x,dy=a.ty-a.y,L=Math.hypot(dx,dy);if(L<3){a.tx=a.ty=0;a.wait=1+Math.random()*3;if(a.pt==1){a.play=2.2;playFx(a,1)}else if(a.pt==2){a.rest=6;a.wait=6}else if(a.pt==3){a.nap=6+Math.random()*4;a.wait=a.nap+.5;a.face=1}a.pt=0}else{const sp=(a.sw?34:26)*isSc;a.x+=dx/L*sp*dt;a.y+=dy/L*sp*dt;if(Math.abs(dx)>1)a.face=dx>0?1:-1;mv=true}}
   if(a.rest>0){a.rest-=dt;if(Math.random()<dt*.5)heart(a.x,a.y-a.sp.height*isSc)}
   if(a.nap>0){a.nap-=dt;a.zt=(a.zt||0)-dt;if(a.zt<=0){a.zt=1.1;const hp2=homePlace(ANIM[a.i].n,gm);isP.push({x:(hp2?hp2.x:a.x)+6,y:(hp2?hp2.y-hp2.h:a.y)-4,vy:-14,vx:6,t:0,d:1.4,s:'zZ',k:'t'})}continue}
-  if(a.play>0){a.play-=dt;if(a.hop==0&&a.hv<=0){a.hv=100}playFx(a,0);{const t=toyOf(a.i);if(t&&Math.random()<dt*2.2){const p=toyPos(t,gm);spark(p.x,p.y)}}}
+  if(a.play>0){a.play-=dt;if(a.hop==0&&a.hv<=0){a.hv=165}playFx(a,0);{const t=toyOf(a.i);if(t&&Math.random()<dt*2.2){const p=toyPos(t,gm);spark(p.x,p.y)}}}
   a.hv-=520*dt;a.hop=Math.max(0,a.hop+a.hv*dt);if(a.hop==0&&a.hv<0)a.hv=0;
   const w=a.sp.width*isSc,h=a.sp.height*isSc;let by2=0;if(a.sw)by2=Math.sin(a.ph*.35)*5;else if(mv&&a.hop==0)by2=-Math.abs(Math.sin(a.ph))*3;
   if(!a.sw)E(a.x,a.y+1,w*.34,5*isSc,'rgba(120,80,20,.28)');
