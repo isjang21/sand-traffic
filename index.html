@@ -1902,7 +1902,7 @@ function islInit(){isCv=$("isc");isG=isCv.getContext('2d');const r=isCv.getBound
 function islHead(){const n=gotN(),r=RANKS[rankOf(n)];$("isk").textContent=r[2]+' '+r[1]+' · '+n+'/'+PETN;$("ish2").textContent='💗 '+hearts;
  const cnt=[0,0,0,0,0,0,0,0];for(const i in isl.in)if(isl.in[i])cnt[zoneOf(+i)]++;
  {const t=$("ist");if(t&&t.textContent!=ZN[isZ][0])t.textContent=ZN[isZ][0]}$("izt").innerHTML='';if(isZ==5||isZ>=9){const pz=PARENT[isZ]||0,b=document.createElement('button');b.textContent=pz==1?'농장으로':'집으로';b.className='on';b.onclick=()=>{isZ=pz;islInit()};$("izt").appendChild(b)};if(!(isZ==5||isZ>=9)){const e=document.createElement('button');e.textContent='나가기';e.onclick=()=>goTab(3);$("izt").appendChild(e)}
- const f=$("isf"),has=zoneN()>0;f.textContent='🍖 먹이 주기 🪙'+FEED_C*zoneN();f.className='';f.style.display=has?'':'none'}
+ const f=$("isf"),has=zoneN()>0;f.textContent='🍖 먹이 주기';f.className='';f.style.display=has?'':'none'}
 function sfxTick(){if(!AC||muted)return;const t=AC.currentTime,o=sg||mg,z=AC.createOscillator(),g=AC.createGain();z.type='triangle';z.frequency.setValueAtTime(1500,t);z.frequency.exponentialRampToValueAtTime(900,t+.04);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);z.connect(g);g.connect(o);z.start(t);z.stop(t+.07)}
 function sfxPop(f){if(!AC||muted)return;const t=AC.currentTime,o=sg||mg,z=AC.createOscillator(),g=AC.createGain();z.type='sine';z.frequency.setValueAtTime(f||520,t);z.frequency.exponentialRampToValueAtTime((f||520)*1.7,t+.1);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);z.connect(g);g.connect(o);z.start(t);z.stop(t+.18)}
 function islOpen(){$("is").style.display="flex";$("ip").style.display="none";requestAnimationFrame(()=>{islInit();if(!isRun){isRun=true;isLast=performance.now();requestAnimationFrame(islLoop)}})}
@@ -2387,9 +2387,9 @@ function islDraw(dt){const g=isG,gm=islGeo(),{cx,cy,rx,ry}=gm,tt=performance.now
 function openFeedAd(fc){$("fdt").innerHTML="코인이 부족합니다<br><small style='font-size:15px;font-weight:700;opacity:.85'>먹이 🪙 "+fc+" 필요 (보유 "+coins+")</small>";$("fd1").textContent="📺 광고 보고 🪙 "+AD_C+" 받기";$("fd").style.display="flex"}
 $("fdx").onclick=()=>{$("fd").style.display="none"};
 $("fd1").onclick=()=>{fakeAd('rew',ok=>{if(ok){coins+=AD_C;refresh();save();islHead();$("fd").style.display="none";gtoast('🪙 +'+AD_C)}else gtoast('광고를 끝까지 봐야 보상을 받아요')})};
-$("isf").onclick=()=>{const cn=zoneN();if(!cn)return;const fc=FEED_C*cn;if(coins<fc){openFeedAd(fc);return}coins-=fc;refresh();save();sfxPop(660);vib(25);
+$("isf").onclick=()=>{const cn=zoneN();if(!cn)return;sfxPop(660);vib(25);
  isAn.forEach((a,k)=>{a.hv=110;setTimeout(()=>{for(let q=0;q<3;q++)heart(a.x+(Math.random()-.5)*30,a.y-a.sp.height*isSc,1)},k*90)});
- isP.push({x:isW/2,y:isH*.36,vy:-22,vx:0,t:0,d:1.8,s:'🪙 -'+fc,k:'t'});islHead()};
+ islHead()};
 // move-in panel
 function moveCost(){return Object.keys(isl.in).length==0?0:1}
 function islPanel(){const l=$("ipl");l.innerHTML='';const cand=[];for(let i=0;i<PETN;i++)if(got[i]&&!isl.in[i]&&(zoneOf(i)==isZ||PARENT[zoneOf(i)]==isZ))cand.push(i);
