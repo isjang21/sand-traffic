@@ -303,8 +303,6 @@ button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:7px 14px
  <div id="tb"><button data-t="0"><b>🛒</b>상점</button><button data-t="3"><b>🧭</b>지도</button><button data-t="1"><b>🏠</b>홈</button><button data-t="2"><b>📖</b>도감</button></div>
  <div id="se"><div class="pn"><button class="pnx" id="sex">✕</button><h2>설정</h2>
   <div class="sr" style="height:auto;padding:12px 14px;flex-direction:column;align-items:stretch;gap:8px"><span>언어</span><div id="lgs" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
-  <div class="sr" style="height:auto;padding:12px 14px;flex-direction:column;align-items:stretch;gap:8px"><span>섬 시간 미리보기</span><div id="envt" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
-  <div class="sr" style="height:auto;padding:12px 14px;flex-direction:column;align-items:stretch;gap:8px"><span>섬 계절 미리보기</span><div id="envs" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
   <div class="sr">효과음<button class="tg" id="se_s" aria-label="효과음"></button></div>
   <div class="sr">배경음악<button class="tg" id="se_m" aria-label="배경음악"></button></div>
   <div class="sr">진동<button class="tg" id="se_v" aria-label="진동"></button></div>
@@ -2323,7 +2321,7 @@ function islScene(g,gm,tt){const{cx,cy,rx,ry}=gm,E=(x,y,a,b,f)=>{g.fillStyle=f;g
  for(const t of TOYS){if(tz(t)!=isZ||!isl.toys[t.id])continue;const p=toyPos(t,gm);g.fillStyle='rgba(255,255,255,.72)';g.strokeStyle='rgba(0,60,90,.3)';g.lineWidth=1.5;g.beginPath();g.arc(p.x,p.y+2*isSc,15*isSc,0,7);g.fill();g.stroke();const bn=toyBnc[t.id]>tt?Math.abs(Math.sin(tt*11))*9*isSc:0;emo(t.e,p.x,p.y-bn,26)}}
 
 // ---- island time of day & season
-const ENV={t:-1,s:-1};try{const q=JSON.parse(localStorage.getItem('sp.env')||'null');if(q){ENV.t=q.t;ENV.s=q.s}}catch(e){}
+const ENV={t:-1,s:-1};try{localStorage.removeItem('sp.env')}catch(e){}
 const ENV_T=[['자동',-1],['아침',7.5],['낮',13],['저녁',18.5],['밤',23]],ENV_S=[['자동',-1],['봄',0],['여름',1],['가을',2],['겨울',3]];
 function envSave(){try{localStorage.setItem('sp.env',JSON.stringify(ENV))}catch(e){}}
 function envDraw(){[['envt',ENV_T,'t'],['envs',ENV_S,'s']].forEach(([id,L,k])=>{const b=$(id);if(!b)return;b.innerHTML='';L.forEach(([n,v])=>{const x=document.createElement('button');x.className='sbtn';x.style.cssText='flex:1 1 0;min-width:0;padding:6px 2px;font-size:12px;white-space:nowrap;'+(ENV[k]==v?'background:#1f8f7a;color:#fff':'');x.textContent=n;x.onclick=()=>{ENV[k]=v;envSave();envDraw()};b.appendChild(x)})})}
