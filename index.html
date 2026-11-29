@@ -293,7 +293,7 @@ button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:7px 14px
  <div id="hm"><div id="hms"></div><div class="dn"></div><button id="stb" aria-label="설정"><svg class="ti" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M10.03 4.66 L10.16 1.56 L13.84 1.56 L13.97 4.66 L15.80 5.42 L18.08 3.32 L20.68 5.92 L18.58 8.20 L19.34 10.03 L22.44 10.16 L22.44 13.84 L19.34 13.97 L18.58 15.80 L20.68 18.08 L18.08 20.68 L15.80 18.58 L13.97 19.34 L13.84 22.44 L10.16 22.44 L10.03 19.34 L8.20 18.58 L5.92 20.68 L3.32 18.08 L5.42 15.80 L4.66 13.97 L1.56 13.84 L1.56 10.16 L4.66 10.03 L5.42 8.20 L3.32 5.92 L5.92 3.32 L8.20 5.42Z M15.4 12a3.4 3.4 0 1 0-6.8 0a3.4 3.4 0 1 0 6.8 0Z"/></svg>설정</button><div id="hco"></div><button id="atb"><svg class="ti" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>출석<i id="atd"></i></button><div id="ttl"></div><button id="go"></button><button id="dgb" style="display:none">📖 도감</button></div>
  <div id="is"><div id="ish"><b id="ist">🏠 내 방</b><span id="isk"></span></div><div id="izr"><div id="izt"></div><span id="ish2"></span></div><canvas id="isc"></canvas><div id="ism"></div><div id="isb"><button id="isf">🍖 먹이 주기</button><button id="isv">🏠 친구 이주</button></div></div>
  <div id="ip"><div id="ipb2"><div id="ipt"><b>친구 이주</b><span id="iph"></span><button id="ipx">✕</button></div><div id="ipn">하트 10개 또는 코인으로 친구를 섬에 데려와요</div><div id="ipl"></div></div></div>
- <div id="dg"><div id="dgh"><b>📖 친구 도감</b><span id="dgh2"></span><button id="dgx">✕</button></div><div id="dgt"></div><div id="dgp"><i></i></div><div id="dgc"></div><div id="dgg"></div><div id="dgl" style="display:none"></div><button id="dgr" style="display:none">기록 초기화</button></div>
+ <div id="dg"><div id="dgh"><b>📖 친구 도감</b><span id="dgh2"></span></div><div id="dgt"></div><div id="dgp"><i></i></div><div id="dgc"></div><div id="dgg"></div><div id="dgl" style="display:none"></div><button id="dgr" style="display:none">기록 초기화</button></div>
  <div id="dgd"><canvas width="130" height="100"></canvas><div id="dgn"></div><div id="dgi"></div><button id="dgsp" style="display:none">🛒 장난감 보러 가기</button><button id="dgdx" aria-label="닫기">✕</button></div>
  <div id="pz"><div id="pzb"><div id="pzt">일시정지</div><button id="pzx">✕</button><div id="pzs"><button id="pm">🎵</button><button id="pv">🔊</button></div><div id="pzr"><button id="pe">종료</button><button id="pc2">계속</button></div></div></div>
  <div id="sh"><div id="shh"><b>상점</b><span id="shc"></span></div><div id="shl"></div></div>
@@ -1591,7 +1591,7 @@ function drawDg(){const n=gotN(),lst=[];for(let i=0;i<PETN;i++)lst.push(i);$("dg
 
  $("dgr").textContent="기록 초기화";rstArm=0}
 $("dgb").onclick=()=>{refresh();drawDg();$("dg").style.display="flex"};
-$("dgx").onclick=()=>{showHome()};
+
 $("dgdx").onclick=()=>{$("dgd").style.display="none"};
 $("dgr").onclick=()=>{if(!rstArm){rstArm=1;$("dgr").textContent="정말 지울까요? 한 번 더 누르세요";setTimeout(()=>{if(rstArm){rstArm=0;$("dgr").textContent="기록 초기화"}},3500)}else{resetAll()}};
 let blinkTk=0;
