@@ -78,8 +78,8 @@ button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:7px 14px
 #dgh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 #dgh b{font-size:22px}#dgh2,.ht{font-weight:900;color:#d6306a}#dgh2{background:#fff;border-radius:999px;padding:5px 10px;font-size:13px;margin-left:auto;margin-right:8px;box-shadow:0 3px 0 rgba(0,70,110,.2)}.ht{margin-left:8px;font-size:inherit}#hco .ht{margin-left:6px}
 #dgx{width:38px;height:38px;padding:0;border-radius:50%;background:#e23b3b;border:3px solid #ffd7a3;font-size:16px}
-#dgt{display:flex;gap:6px;margin:8px 0}
-#dgt button{flex:1;padding:8px 2px;font-size:13px;border-radius:12px;background:#25606a;color:#eaf6f6;border:2px solid transparent}
+#dgt{display:flex;gap:6px;margin:8px 0;overflow-x:auto;scrollbar-width:none;flex-shrink:0}#dgt::-webkit-scrollbar{display:none}
+#dgt button{flex:0 0 auto;white-space:nowrap;padding:8px 12px;font-size:13px;border-radius:12px;background:#25606a;color:#eaf6f6;border:2px solid transparent}
 #dgt button.on{background:#2f7de1;border-color:#bcd8ff}
 #dgp{height:10px;border-radius:6px;background:#25606a;overflow:hidden;margin:2px 0 4px}
 #dgp i{display:block;height:100%;background:linear-gradient(#ffd45a,#ff9a1f)}
@@ -1575,14 +1575,14 @@ function silCv(i){if(silC[i])return silC[i];const src=artCv(i),o=document.create
  for(let q=0;q<13000;q++){let hit=false;for(const v of sk)if(v[0]==d[q*4]&&v[1]==d[q*4+1]&&v[2]==d[q*4+2])hit=true;if(hit){d[q*4]=40;d[q*4+1]=90;d[q*4+2]=100}else{d[q*4]=10;d[q*4+1]=25;d[q*4+2]=30}}
  g.putImageData(im,0,0);return silC[i]=o}
 let dgTab=0,rstArm=0;
-const GRPN=[['🐾 반려동물',[]],['🐮 목장',['병아리','소','돼지','말','양','염소','오리','당나귀','공작새','거위']],['🌲 숲',['여우','곰','사슴','부엉이','늑대','오소리','딱따구리','나비','무당벌레','벌']],['🌊 바다',['펭귄','문어','고래','돌고래','해마','해파리','물개','게','상어','가오리']]];
-const grpOf=n=>{for(let k=1;k<4;k++)if(GRPN[k][1].indexOf(n)>=0)return k;return 0};
+const DGZ=[0,1,2,3,4,6,7],GRPN=DGZ.map(z=>[()=>ZN[z][0]]);
+const grpOfI=i=>{let z=zoneOf(i);if(PARENT[z]!=null)z=PARENT[z];const k=DGZ.indexOf(z);return k<0?0:k};
 function replayL(l){$("dgd").style.display="none";rpBack=lv;lv=l;wld=null;$("dg").style.display="none";$("hm").style.display="none";$("tb").style.display="none";start();startMusic()}
 function replay(i){$("dgd").style.display="none";rpBack=lv;lv=LI[i];wld=null;$("dg").style.display="none";$("hm").style.display="none";$("tb").style.display="none";start();startMusic()}
-function drawDg(){const n=gotN(),lst=[];for(let i=0;i<PETN;i++)lst.push(i);$("dgt").innerHTML="";GRPN.forEach((t,k)=>{const ids=lst.filter(i=>grpOf(ANIM[i].n)==k);if(!ids.length)return;const c=ids.filter(i=>got[i]).length,b=document.createElement('button');b.textContent=tr(t[0])+' '+c+'/'+ids.length;b.className=k==dgTab?'on':'';b.onclick=()=>{dgTab=k;drawDg()};$("dgt").appendChild(b)});
+function drawDg(){const n=gotN(),lst=[];for(let i=0;i<PETN;i++)lst.push(i);$("dgt").innerHTML="";GRPN.forEach((t,k)=>{const ids=lst.filter(i=>grpOfI(i)==k);if(!ids.length)return;const c=ids.filter(i=>got[i]).length,b=document.createElement('button');b.textContent=tr(t[0]())+' '+c+'/'+ids.length;b.className=k==dgTab?'on':'';b.onclick=()=>{dgTab=k;drawDg()};$("dgt").appendChild(b)});
  const g=$("dgg"),l=$("dgl");g.innerHTML="";
  {l.style.display="none";g.style.display="grid";$("dgp").firstChild.style.width=n/PETN*100+"%";$("dgc").textContent="모은 동물 "+n+" / "+PETN+(n==PETN?"  🎉 모두 모았어요!":"  · 레벨을 클리어하면 도감에 등록돼요");
-  for(const i of lst.filter(i=>grpOf(ANIM[i].n)==dgTab)){const a=ANIM[i],d=document.createElement('div'),ok=!!got[i];d.className='dcd '+(ok?'ok':'lk')+(!ok&&i==CURA()?' cur':'');
+  for(const i of lst.filter(i=>grpOfI(i)==dgTab)){const a=ANIM[i],d=document.createElement('div'),ok=!!got[i];d.className='dcd '+(ok?'ok':'lk')+(!ok&&i==CURA()?' cur':'');
    const c=document.createElement('canvas');c.width=130;c.height=100;c.getContext('2d').drawImage(artCv(i),0,0);d.appendChild(c);
    if(!ok){d.classList.remove('lk');if(i==CURA()||i==NEXTA()){c.getContext('2d').clearRect(0,0,130,100);c.getContext('2d').drawImage(silCv(i),0,0)}else{const q=document.createElement('div');q.className='q';q.textContent='?';d.appendChild(q);c.style.filter='brightness(0) opacity(.5)'}}
    const nm=document.createElement('div');nm.className='nm';nm.textContent=ok?a.n:'???';d.appendChild(nm);const st=document.createElement('div');st.className='st';if(ok||i!=CURA()){st.innerHTML='';const lk=likeOf(a.n);[['먹이:',ok?FAV[a.n]:'???'],['좋아하는 것:',ok?(lk?lk.n:''):'???',ok&&lk?lk.e:'']].forEach(q=>{const l=document.createElement('div');l.appendChild(document.createTextNode(q[0]+' '));const v=document.createElement('span');v.textContent=q[1];l.appendChild(v);if(q[2])l.appendChild(document.createTextNode(' '+q[2]));st.appendChild(l)})}else st.textContent='도전 중 ▶';d.appendChild(st);
