@@ -1531,7 +1531,7 @@ function buildHome(){const n=gotN(),hi=LM[Math.min(lv,NLV-1)],ok=hi<PETN&&!!got[
   gr.appendChild(row);gr.appendChild(aL);gr.appendChild(aR);
   setTimeout(()=>{const c=row.querySelector('.cur');if(c&&c.offsetLeft+c.offsetWidth>row.clientWidth)row.scrollLeft=Math.max(0,c.offsetLeft-row.clientWidth/2+c.offsetWidth/2);lastX=row.scrollLeft;upd();
    if(!window._hnudge&&row.scrollWidth>row.clientWidth+10&&row.scrollLeft<4){window._hnudge=1;setTimeout(()=>{row.scrollTo({left:44,behavior:'smooth'});setTimeout(()=>row.scrollTo({left:0,behavior:'smooth'}),650)},500)}},0)}
- hw.appendChild(gr);const pg=document.createElement('div');pg.className='hprog';pg.style.cssText='cursor:pointer;padding:10px 18px;pointer-events:auto;user-select:none';pg.onclick=()=>{window._tc=(window._tc||0)+1;clearTimeout(window._tt);window._tt=setTimeout(()=>window._tc=0,2500);if(window._tc>=5){window._tc=0;TESTM=!TESTM;gtoast(TESTM?'테스트 모드 켜짐':'테스트 모드 꺼짐');buildHome()}};pg.textContent='🐾 내가 구한 친구 '+n+' / '+PETN;hw.appendChild(pg);
+ hw.appendChild(gr);
  
  $('hms').innerHTML='';$('hms').appendChild(hw)}
 const hcl=['#ff7aa8','#ffb347','#ffe04a','#7fe04a','#38c8f0','#5b7cff','#c47cf5'];
