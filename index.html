@@ -1552,15 +1552,17 @@ addEventListener("resize",fit);
 const SK='sandTraffic.v1';let got={},svT=0;
 let vibOn=true,att={n:0,last:''},lastSaveT=0;
 function storageOK(){try{const k='sp.test';localStorage.setItem(k,'1');const r=localStorage.getItem(k)==='1';localStorage.removeItem(k);return r}catch(e){return false}}
-function mkJ(){return JSON.stringify({lv:rpBack>=0?rpBack:((won&&!lost&&!wld)?lv+1:lv),coins,items,got,muted,musicOn,vibOn,att,wown,wp,ord:3,nl:NLV,noAds,isl,hearts,t:Date.now()})}
-function save(){const j=mkJ();try{localStorage.setItem(SK,j);lastSaveT=Date.now()}catch(e){}clPush(j)}
+const SCHEMA=2;let saveBlocked=false;
+function flatSave(d){if(!d||typeof d!='object')return d;if(!(d.schema>=2))return d;const o={t:d.t};const ob=x=>x&&typeof x=='object'?x:{};try{Object.assign(o,ob(d.settings))}catch(e){}try{Object.assign(o,ob(d.progress))}catch(e){}try{const a=ob(d.attend);if(a.att)o.att=a.att}catch(e){}try{const i=ob(d.island);if(i.isl)o.isl=i.isl}catch(e){}return o}
+function mkJ(){return JSON.stringify({schema:SCHEMA,t:Date.now(),settings:{v:1,muted,musicOn,vibOn,noAds},attend:{v:1,att},progress:{v:1,lv:rpBack>=0?rpBack:((won&&!lost&&!wld)?lv+1:lv),coins,hearts,items,got,wown,wp,ord:3,nl:NLV},island:{v:1,isl}})}
+function save(){if(saveBlocked)return;const j=mkJ();try{const o=localStorage.getItem(SK);if(o&&o.indexOf('"schema"')<0&&!localStorage.getItem(SK+'.bak1'))localStorage.setItem(SK+'.bak1',o)}catch(e){}try{localStorage.setItem(SK,j);lastSaveT=Date.now()}catch(e){}clPush(j)}
 function saveSoon(){clearTimeout(svT);svT=setTimeout(save,250)}
-function load(){try{loadFrom(localStorage.getItem(SK))}catch(e){}}
+function load(){let raw=null;try{raw=localStorage.getItem(SK);loadFrom(raw)}catch(e){try{if(raw)localStorage.setItem(SK+'.corrupt',raw)}catch(e2){}}}
 let localT=0;
-function loadFrom(str){const d=JSON.parse(str||'null');if(!d)return;lv=Math.max(0,d.lv|0);if(d.nl!=NLV&&lv<PETN)lv=LI[lv]|0;if(typeof d.coins=='number')coins=d.coins;items=Object.assign(items,d.items||{});got=d.got||{};if(!d.ord){const g2={};for(const q in got){if(/^\d+$/.test(q)&&+q<10){g2[ORD.indexOf(+q)]=got[q]}else g2[q]=got[q]}got=g2}wown=d.wown||{};if(!(d.ord>=3)){got={};d.isl={in:{},toys:{}};lv=0}wp=d.wp||{};noAds=!!d.noAds;isl=d.isl||{};isl.in=isl.in||{};isl.toys=isl.toys||{};isl.names=isl.names||{};hearts=Math.max(0,d.hearts|0);muted=!!d.muted;musicOn=d.musicOn!==false;vibOn=d.vibOn!==false;if(d.att&&typeof d.att.n=='number')att={n:d.att.n|0,last:String(d.att.last||'')};localT=+d.t||0;try{healLv()}catch(e){}}
+function loadFrom(str){let d=JSON.parse(str||'null');if(!d)return;if(d.schema>SCHEMA)saveBlocked=true;d=flatSave(d);lv=Math.max(0,d.lv|0);if(d.nl!=NLV&&lv<PETN)lv=LI[lv]|0;if(typeof d.coins=='number')coins=d.coins;items=Object.assign(items,d.items||{});got=d.got||{};if(!d.ord){const g2={};for(const q in got){if(/^\d+$/.test(q)&&+q<10){g2[ORD.indexOf(+q)]=got[q]}else g2[q]=got[q]}got=g2}wown=d.wown||{};if(!(d.ord>=3)){got={};d.isl={in:{},toys:{}};lv=0}wp=d.wp||{};noAds=!!d.noAds;isl=d.isl||{};isl.in=isl.in||{};isl.toys=isl.toys||{};isl.names=isl.names||{};hearts=Math.max(0,d.hearts|0);muted=!!d.muted;musicOn=d.musicOn!==false;vibOn=d.vibOn!==false;if(d.att&&typeof d.att.n=='number')att={n:d.att.n|0,last:String(d.att.last||'')};localT=+d.t||0;try{healLv()}catch(e){}}
 // cloud save (only inside the claude.ai viewer; per-account private)
 let CL=null,clJ=null,clT=0;
-let clBest=0;const clScore=x=>{try{const d=JSON.parse(x);return Object.keys(d.got||{}).length*1000+(d.lv|0)}catch(e){return 0}};
+let clBest=0;const clScore=x=>{try{const d=flatSave(JSON.parse(x));return Object.keys(d.got||{}).length*1000+(d.lv|0)}catch(e){return 0}};
 function clPush(j){clJ=j;if(!CL)return;clearTimeout(clPush.t);clPush.t=setTimeout(async()=>{const x=clJ,sc=clScore(x);if(sc<clBest)return;try{await CL.set({j:x,t:+JSON.parse(x).t||Date.now()});clBest=Math.max(clBest,sc)}catch(e){}},1500)}
 async function clInit(){try{if(!(window.claude&&claude.use))return;const [db,u]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!u)return;const id=await u.id();if(!id)return;const ref=db.doc("data/users/"+id+"/save"),sn=await ref.get();
  const cd=sn.exists?sn.data():null,has=!!(cd&&typeof cd.j=='string'&&cd.j),ct=has?(+cd.t||0):0;
@@ -1768,7 +1770,7 @@ $("se_s").onclick=()=>{muted=!muted;$("pv").style.opacity=muted?.35:1;tgSet();sa
 $("se_m").onclick=()=>{musicOn=!musicOn;$("pm").style.opacity=musicOn?1:.35;tgSet();saveSoon()};
 $("se_v").onclick=()=>{vibOn=!vibOn;tgSet();saveSoon();if(vibOn)vib(40)};
 $("seg").onclick=()=>{save();let c='';try{c=btoa(unescape(encodeURIComponent(localStorage.getItem(SK)||'{}')))}catch(e){}const t=$("sec");t.value=c;t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}try{navigator.clipboard&&navigator.clipboard.writeText(c).catch(()=>{})}catch(e){}gtoast(ok?'코드를 복사했어요':'코드를 길게 눌러 복사하세요')};
-$("sel").onclick=()=>{const v=$("sec").value.trim();if(!v){gtoast('코드를 붙여넣어 주세요');return}try{const j=decodeURIComponent(escape(atob(v)));const d=JSON.parse(j);if(typeof d!='object'||d===null||typeof d.lv!='number')throw 0;localStorage.setItem(SK,j);gtoast('불러왔어요!');setTimeout(()=>location.reload(),600)}catch(e){gtoast('코드가 올바르지 않아요')}};
+$("sel").onclick=()=>{const v=$("sec").value.trim();if(!v){gtoast('코드를 붙여넣어 주세요');return}try{const j=decodeURIComponent(escape(atob(v)));const d=flatSave(JSON.parse(j));if(typeof d!='object'||d===null||typeof d.lv!='number')throw 0;localStorage.setItem(SK,j);gtoast('불러왔어요!');setTimeout(()=>location.reload(),600)}catch(e){gtoast('코드가 올바르지 않아요')}};
 let rst2=0;$("ser").onclick=()=>{if(!rst2){rst2=1;$("ser").textContent='정말 지울까요? 한 번 더 누르세요';setTimeout(()=>{rst2=0;$("ser").textContent='기록 초기화'},3500)}else{resetAll()}};
 // ---- attendance
 const todayS=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
