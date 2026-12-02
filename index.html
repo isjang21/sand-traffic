@@ -1783,8 +1783,8 @@ function drawAt(){const done=(att.n>0&&att.n%30==0&&att.last==todayS())?30:att.n
  $("atm").textContent=canAtt()?'오늘 도장을 찍으면 🪙 '+attRw(nextD)+' (매일 10 · 7일마다 50 · 30일 100)':'오늘은 이미 받았어요. 내일 또 만나요!  ('+done+' / 30)';
  const b=$("atc");b.textContent=canAtt()?'도장 찍고 🪙 '+attRw(nextD)+' 받기':'오늘 출석 완료';b.className=canAtt()?'':'dis'}
 function openAt(){drawAt();$("at").style.display="flex"}
-$("atb").onclick=openAt;$("atx").onclick=()=>$("at").style.display="none";
-$("atc").onclick=()=>{if(!canAtt())return;const d=(att.n%30)+1,r=attRw(d);att.n++;att.last=todayS();coins+=r;refresh();save();drawAt();atDot();gtoast('🪙 +'+r);vib(40)};
+$("atb").onclick=openAt;$("atx").onclick=()=>{clearTimeout(atCl);$("at").style.display="none"};
+$("atc").onclick=()=>{if(!canAtt())return;const d=(att.n%30)+1,r=attRw(d);att.n++;att.last=todayS();coins+=r;refresh();save();drawAt();atDot();gtoast('🪙 +'+r);vib(40);clearTimeout(atCl);atCl=setTimeout(()=>{$("at").style.display="none"},r>=100?1500:1000)};let atCl=0;
 
 // ---- my island
 hearts=0;isl={in:{},toys:{}};
