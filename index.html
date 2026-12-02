@@ -1333,7 +1333,7 @@ function fakeAd(kind,done){const rw=kind=='rew',x=$("adx"),T=rw?5:3;let n=T,fin=
  if(rw)cb.onclick=()=>close(false)}
 function flyCoins(){const f=$("ovt").getBoundingClientRect(),t=$("co").getBoundingClientRect();for(let i=0;i<7;i++){const e=document.createElement('div');e.className='fcoin';e.textContent='🪙';e.style.left=(f.left+f.width/2-13+(Math.random()-.5)*70)+'px';e.style.top=(f.top+f.height/2-13)+'px';document.body.appendChild(e);setTimeout(()=>{e.style.transform='translate('+(t.left+t.width/2-parseFloat(e.style.left)-13)+'px,'+(t.top+t.height/2-parseFloat(e.style.top)-13)+'px) scale(.6)';e.style.opacity='.4'},60+i*70);setTimeout(()=>e.remove(),1100+i*70)}}
 function flyHearts(){const f=$("ovt").getBoundingClientRect(),h=$("co").querySelector('.ht'),t=(h||$("co")).getBoundingClientRect();for(let i=0;i<1;i++){const e=document.createElement('div');e.className='fcoin';e.textContent='💗';e.style.left=(f.left+f.width/2-13)+'px';e.style.top=(f.top+f.height/2+10)+'px';document.body.appendChild(e);setTimeout(()=>{e.style.transform='translate('+(t.left+t.width/2-parseFloat(e.style.left)-13)+'px,'+(t.top+t.height/2-parseFloat(e.style.top)-13)+'px) scale(.6)';e.style.opacity='.4'},120+i*90);setTimeout(()=>e.remove(),1200+i*90)}}
-function claim(){const q=$("clc");pendC=0;pendH=0;refresh();flyCoins();flyHearts();$("cl").style.display="none";$("nx").style.display="";$("nxh").style.display="";save()}
+function claim(){const q=$("clc");pendC=0;pendH=0;pendG=null;pendWp=null;refresh();flyCoins();flyHearts();$("cl").style.display="none";$("nx").style.display="";$("nxh").style.display="";save()}
 $("cl").onclick=()=>{const b=$("cl");b.disabled=true;const now=Date.now();if(noAds||now-lastInt<INT_GAP*1000){b.disabled=false;claim();return}fakeAd('int',()=>{lastInt=Date.now();b.disabled=false;claim()})};
 $("nx").onclick=()=>{if(rpBack>=0){rpEnd();return}if(wld){if(!lost)wld.j++;if(wld.j>=wld.w.lv){const w=wld.w;save();won=false;wld=null;$("ov").style.display="none";paused=true;openWMap(w);return}start();save();return}if(!lost)lv++;if(lv>=NLV){save();$("ov").style.display="none";won=false;paused=true;showHome();return}start();save()};
 $("nxh").onclick=()=>{if(rpBack>=0){rpEnd();return}$("ov").style.display="none";if(wld){const w=wld.w;save();won=false;wld=null;paused=true;openWMap(w);return}if(!lost)lv++;start();save();showHome()};
@@ -1540,7 +1540,7 @@ const hcl=['#ff7aa8','#ffb347','#ffe04a','#7fe04a','#38c8f0','#5b7cff','#c47cf5'
 function lett(s,o){return [...s].map((c,i)=>'<b style="color:'+hcl[(i+o)%7]+'">'+c+'</b>').join('')}
 function healLv(){while(lv<NLV&&LM[lv]<PETN&&got[LM[lv]])lv++}
 function rpEnd(){const b=rpBack;rpBack=-1;lv=b;healLv();$("ov").style.display="none";won=false;save();showHome()}
-function showHome(){if(rpBack>=0){lv=rpBack;rpBack=-1;healLv()}else if(won&&!wld){won=false;healLv();save()}pendC=0;pendH=0;paused=true;wld=null;["wl","wi","wm"].forEach(i=>$(i).style.display="none");buildHome();$("ttl").innerHTML='<b>Sand Pals</b><br><small>섬 친구들을 구해요 🚢</small>';$("go").textContent=lv>=NLV?"곧 만나요":"레벨 "+(lv+1)+" 시작";$("go").classList.toggle("soon",lv>=NLV);$("dg").style.display="none";islStop();$("sh").style.display="none";$("ov").style.display="none";$("hm").style.display="flex";setTab(1);refresh();atDot()}
+function showHome(){if(rpBack>=0){lv=rpBack;rpBack=-1;healLv()}else if(won&&!wld){won=false;if(pendC>0||pendH>0){coins-=pendC;hearts-=pendH}if(pendG!=null){delete got[pendG];pendG=null}if(pendWp){wp[pendWp.id]=pendWp.prev;pendWp=null}healLv();save()}pendC=0;pendH=0;paused=true;wld=null;["wl","wi","wm"].forEach(i=>$(i).style.display="none");buildHome();$("ttl").innerHTML='<b>Sand Pals</b><br><small>섬 친구들을 구해요 🚢</small>';$("go").textContent=lv>=NLV?"곧 만나요":"레벨 "+(lv+1)+" 시작";$("go").classList.toggle("soon",lv>=NLV);$("dg").style.display="none";islStop();$("sh").style.display="none";$("ov").style.display="none";$("hm").style.display="flex";setTab(1);refresh();atDot()}
 $("go").onclick=()=>{if(lv>=NLV){gtoast("곧 만나요");return}wld=null;$("hm").style.display="none";$("tb").style.display="none";start();startMusic()};
 $("ps").onclick=()=>{paused=true;$("pz").style.display="flex"};$("hb").onclick=()=>$("ps").click();
 $("pc2").onclick=$("pzx").onclick=()=>{paused=false;$("pz").style.display="none"};
@@ -1554,7 +1554,7 @@ let vibOn=true,att={n:0,last:''},lastSaveT=0;
 function storageOK(){try{const k='sp.test';localStorage.setItem(k,'1');const r=localStorage.getItem(k)==='1';localStorage.removeItem(k);return r}catch(e){return false}}
 const SCHEMA=2;let saveBlocked=false;
 function flatSave(d){if(!d||typeof d!='object')return d;if(!(d.schema>=2))return d;const o={t:d.t};const ob=x=>x&&typeof x=='object'?x:{};try{Object.assign(o,ob(d.settings))}catch(e){}try{Object.assign(o,ob(d.progress))}catch(e){}try{const a=ob(d.attend);if(a.att)o.att=a.att}catch(e){}try{const i=ob(d.island);if(i.isl)o.isl=i.isl}catch(e){}return o}
-function mkJ(){return JSON.stringify({schema:SCHEMA,t:Date.now(),settings:{v:1,muted,musicOn,vibOn,noAds},attend:{v:1,att},progress:{v:1,lv:rpBack>=0?rpBack:((won&&!lost&&!wld)?lv+1:lv),coins,hearts,items,got,wown,wp,ord:3,nl:NLV},island:{v:1,isl}})}
+function pgot(){if(pendG==null)return got;const g=Object.assign({},got);delete g[pendG];return g}function pwp(){if(!pendWp)return wp;const w=Object.assign({},wp);w[pendWp.id]=pendWp.prev;return w}function mkJ(){return JSON.stringify({schema:SCHEMA,t:Date.now(),settings:{v:1,muted,musicOn,vibOn,noAds},attend:{v:1,att},progress:{v:1,lv:rpBack>=0?rpBack:((won&&!lost&&!wld&&!(pendC>0||pendH>0))?lv+1:lv),coins:coins-(pendC||0),hearts:hearts-(pendH||0),items,got:pgot(),wown,wp:pwp(),ord:3,nl:NLV},island:{v:1,isl}})}
 function save(){if(saveBlocked)return;const j=mkJ();try{const o=localStorage.getItem(SK);if(o&&o.indexOf('"schema"')<0&&!localStorage.getItem(SK+'.bak1'))localStorage.setItem(SK+'.bak1',o)}catch(e){}try{localStorage.setItem(SK,j);lastSaveT=Date.now()}catch(e){}clPush(j)}
 function saveSoon(){clearTimeout(svT);svT=setTimeout(save,250)}
 function load(){let raw=null;try{raw=localStorage.getItem(SK);loadFrom(raw)}catch(e){try{if(raw)localStorage.setItem(SK+'.corrupt',raw)}catch(e2){}}}
@@ -1570,7 +1570,7 @@ async function clInit(){try{if(!(window.claude&&claude.use))return;const [db,u]=
  if(has&&ct>localT){let ok=false;try{localStorage.setItem(SK,cd.j);ok=localStorage.getItem(SK)===cd.j}catch(e){}if(ok){location.reload();return}loadFrom(cd.j);clJ=null;CL=ref;buildHome();$("go").textContent=lv>=NLV?"곧 만나요":"레벨 "+(lv+1)+" 시작";$("go").classList.toggle("soon",lv>=NLV);refresh();return}
  CL=ref;if(!has||localT>ct)clPush(clJ||mkJ())}catch(e){}}
 async function resetAll(){clearTimeout(svT);clearTimeout(clPush.t);clJ=null;try{if(CL)await CL.set({j:'',t:0})}catch(e){}try{localStorage.removeItem(SK)}catch(e){}location.reload()}
-function markGot(){const a=LM[lv%NLV];if(a>=PETN)return false;const nw=!got[a];got[a]=1;save();return nw}
+var pendG=null,pendWp=null;function markGot(){const a=LM[lv%NLV];if(a>=PETN)return false;const nw=!got[a];got[a]=1;if(nw)pendG=a;save();return nw}
 const PETN=50;function gotN(){let n=0;for(let i=0;i<PETN;i++)if(got[i])n++;return n}
 const thumbC={};
 function artCv(i,bk,np){const key=(bk?i+'b':i)+(np?'n':'');if(thumbC[key])return thumbC[key];const _a=typeof i=="string"?wArt(i):ANIM[i],_p=curPal;usePal(_a.n);try{return artCv0(i,bk,np)}finally{usePal(_p)}}
@@ -1728,7 +1728,7 @@ WORLDS.forEach(w=>{w.price=WPRICE;if(!w.arts)w.arts=w.br.map(b=>mkBreed(w.base,b
 function wBi(w,j){return Math.min(w.arts.length-1,Math.floor(j*w.arts.length/w.lv))}
 function wArt(id){const p=id.split('.'),w=WORLDS.find(x=>x.id==p[0]);return w.arts[+p[1]]}
 function wGot(w){let n=0;for(let b=0;b<w.arts.length;b++)if(got[w.id+'.'+b])n++;return n}
-function wMark(){const w=wld.w,k=w.id+'.'+wBi(w,wld.j),nw=!got[k];got[k]=1;wp[w.id]=Math.max(wp[w.id]||0,wld.j+1);save();return nw}
+function wMark(){const w=wld.w,k=w.id+'.'+wBi(w,wld.j),nw=!got[k];got[k]=1;if(nw)pendG=k;pendWp={id:w.id,prev:wp[w.id]||0};wp[w.id]=Math.max(wp[w.id]||0,wld.j+1);save();return nw}
 function cvOf(id,cls){const c=document.createElement('canvas');c.width=130;c.height=100;c.getContext('2d').drawImage(artCv(id),0,0);return c}
 function drawWorlds(){const l=$("wls");l.innerHTML='';refresh();
  const REP=['고양이','소','무당벌레','늑대','앵무새','개구리','고래','펭귄'];
