@@ -2377,7 +2377,7 @@ function envOver(g,tt){if(isZ==0||isZ==5||isZ>=9)return;const h=12,t=envTint(h),
   g.restore()}}
 const toyBnc={};
 function spark(x,y){heart(x+(Math.random()-.5)*34,y-6+(Math.random()-.5)*10)}
-function playFx(a,start){const t=toyOf(a.i);if(!t)return;const p=toyPos(t,islGeo()),tt0=performance.now()/1000;toyBnc[t.id]=tt0+.3;if(start){for(let q=0;q<4;q++)heart(a.x+(Math.random()-.5)*30,a.y-a.sp.height*isSc,1)}}
+function playFx(a,start){const t=toyOf(a.i);if(!t)return;const p=toyPos(t,islGeo()),tt0=performance.now()/1000;if(!['hammer','gun','kite','anchor'].includes(t.id))toyBnc[t.id]=tt0+.3;if(start){for(let q=0;q<4;q++)heart(a.x+(Math.random()-.5)*30,a.y-a.sp.height*isSc,1)}}
 function toyPos(t,gm){if(t.id=='hammer')return{x:isW*.945,y:isH*.36};return{x:gm.cx+t.sx*gm.rx*.85,y:gm.cy+t.sy*gm.ry*.8}}
 function islDraw(dt){const g=isG,gm=islGeo(),{cx,cy,rx,ry}=gm,tt=performance.now()/1000;g.clearRect(0,0,isW,isH);islScene(g,gm,tt);
  const E=(x,y,a,b,f)=>{g.fillStyle=f;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()};
@@ -2386,7 +2386,7 @@ function islDraw(dt){const g=isG,gm=islGeo(),{cx,cy,rx,ry}=gm,tt=performance.now
   const wp=isZ==3&&ANIM[a.i].n=='딱따구리';if(wp){const w0=a.sp.width*isSc,h0=a.sp.height*isSc,lo=isH*.52,tw=toyOf(a.i),own=!!(tw&&isl.toys[tw.id]&&tz(tw)==isZ),hi=own?Math.max(isH*.22,toyPos(tw,gm).y+h0*.8):isH*.3;if(a.wy==null){a.wy=lo;a.wst=0;a.wnext=tt+5}
    if(a.wst==0&&(a.wup||(own&&tt>a.wnext))){a.wst=1;a.wnext=tt+12+Math.random()*8}a.wup=0;let pe=0,sh=0;
    if(a.wst==1){a.wy=Math.max(hi,a.wy-dt*isH*.2);sh=Math.sin(tt*16)*1.3;if(a.wy<=hi){a.wst=2;a.wt=0}}
-   else if(a.wst==2){a.wt+=dt;if(Math.sin(tt*4)>-.3){pe=Math.abs(Math.sin(tt*20))*2.5*isSc;if(own){playFx(a,0);if(Math.random()<dt*4){isP.push({x:a.x+w0/2,y:a.y-h0*.78,vy:-18-Math.random()*14,vx:8+Math.random()*14,t:0,d:.5,s:5,k:'s',c:'#e8c48a'})}}}if(a.wt>4)a.wst=3}
+   else if(a.wst==2){a.wt+=dt;if(Math.sin(tt*4)>-.3)pe=Math.abs(Math.sin(tt*20))*2.5*isSc;if(a.wt>4)a.wst=3}
    else if(a.wst==3){a.wy=Math.min(lo,a.wy+dt*isH*.1);sh=Math.sin(tt*16)*1.3;if(a.wy>=lo)a.wst=0}
    else{const pk=Math.pow(Math.max(0,Math.sin(tt*1.7)),8);if(pk>.15)pe=Math.abs(Math.sin(tt*20))*2.5*isSc}
    a.x=isW*.915-w0/2+pe;a.y=a.wy+sh;a.face=1;a.tx=a.ty=0;a.wait=9;a.pt=0}
