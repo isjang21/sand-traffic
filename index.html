@@ -1848,7 +1848,7 @@ const TOYS=[{id:'fish',e:'🐟',n:'생선 인형',a:'고양이',z:0,sx:-.55,sy:.
 function toyOf(i){const n=ANIM[i].n;return TOYS.find(t=>t.a==n)}
 const sprC={};
 function spriteCv(i){if(sprC[i])return sprC[i];const _p=curPal;usePal(ANIM[i].n);try{return spriteCv0(i)}finally{usePal(_p)}}
-const SPRCLN={'토끼':[],'벌':[],'공작새':[],'해파리':[],'문어':[],'여우':[['c','g'],['t']],'햄스터':[['c','g']],'소라게':[['c','b'],['c','y'],['c','g']],'페럿':[['c','g']],'생쥐':[['r',69,0,95,69],['c','g'],['c','br']],'돼지':[['c','g',0,70,78,84],['c','g',0,0,50,70],['p',58,44,78,64,1]],'강아지':[['r',0,58,26,77],['r',92,68,108,77],['r',102,64,108,70],['c','w',24,58,30,77],['c','g'],['c','R',70,30,108,77],['c','w',88,60,108,77]],'부엉이':[['r',0,74,30,82],['r',75,74,105,82],['r',0,79,105,82]],'기니피그':[['r',86,50,100,73],['c','g']],'개구리':[['r',0,0,26,80],['r',110,0,130,80],['r',0,78,130,80],['r',100,72,130,80],['c','b']],'게코':[['r',94,0,118,77],['c','g'],['c','R',0,70,25,77]],'다람쥐':[['r',0,0,38,100],['r',38,84,41,86],['r',105,84,130,100],['r',104,85,130,100],['c','g'],['c','b']],'장수풍뎅이':[['r',0,0,14,54],['r',70,0,78,54],['r',84,80,98,100],['c','g'],['c','br'],['t'],['c','k',0,60,20,74],['c','k',0,81,20,90],['c','k',64,61,100,74],['c','k',64,81,100,91]],'양':[['r',78,0,97,78],['c','g']],'당나귀':[['r',46,0,72,79],['c','g'],['c','y'],['t']],'문어':[['r',87,0,108,77],['c','y']],'친칠라':[['r',0,0,28,75],['r',115,0,130,75],['c','br'],['c','y'],['c','k',28,46,37,75],['t']],'사슴':[['r',0,25,22,50],['r',62,28,76,47],['c','g'],['c','y'],['r',57,33,64,42]],'바다사자':[['c','b']],'달팽이':[['r',89,0,111,72],['r',0,63,111,72],['c','g']],'앵무새':[['r',96,0,126,100],['r',0,73,46,100],['r',74,73,126,100],['c','br']],'곰':[['c','g']],'고래':[['r',82,60,106,78],['c','b']]};
+const SPRCLN={'딱따구리':[['c','br']],'토끼':[],'벌':[],'공작새':[],'해파리':[],'문어':[],'여우':[['c','g'],['t']],'햄스터':[['c','g']],'소라게':[['c','b'],['c','y'],['c','g']],'페럿':[['c','g']],'생쥐':[['r',69,0,95,69],['c','g'],['c','br']],'돼지':[['c','g',0,70,78,84],['c','g',0,0,50,70],['p',58,44,78,64,1]],'강아지':[['r',0,58,26,77],['r',92,68,108,77],['r',102,64,108,70],['c','w',24,58,30,77],['c','g'],['c','R',70,30,108,77],['c','w',88,60,108,77]],'부엉이':[['r',0,74,30,82],['r',75,74,105,82],['r',0,79,105,82]],'기니피그':[['r',86,50,100,73],['c','g']],'개구리':[['r',0,0,26,80],['r',110,0,130,80],['r',0,78,130,80],['r',100,72,130,80],['c','b']],'게코':[['r',94,0,118,77],['c','g'],['c','R',0,70,25,77]],'다람쥐':[['r',0,0,38,100],['r',38,84,41,86],['r',105,84,130,100],['r',104,85,130,100],['c','g'],['c','b']],'장수풍뎅이':[['r',0,0,14,54],['r',70,0,78,54],['r',84,80,98,100],['c','g'],['c','br'],['t'],['c','k',0,60,20,74],['c','k',0,81,20,90],['c','k',64,61,100,74],['c','k',64,81,100,91]],'양':[['r',78,0,97,78],['c','g']],'당나귀':[['r',46,0,72,79],['c','g'],['c','y'],['t']],'문어':[['r',87,0,108,77],['c','y']],'친칠라':[['r',0,0,28,75],['r',115,0,130,75],['c','br'],['c','y'],['c','k',28,46,37,75],['t']],'사슴':[['r',0,25,22,50],['r',62,28,76,47],['c','g'],['c','y'],['r',57,33,64,42]],'바다사자':[['c','b']],'달팽이':[['r',89,0,111,72],['r',0,63,111,72],['c','g']],'앵무새':[['r',96,0,126,100],['r',0,73,46,100],['r',74,73,126,100],['c','br']],'곰':[['c','g']],'고래':[['r',82,60,106,78],['c','b']]};
 const SPRCOL={w:(r,g,b)=>r>225&&g>225&&b>200,g:(r,g,b)=>g>r+25&&g>b+25,b:(r,g,b)=>b>r+50&&b>g+30,R:(r,g,b)=>r>180&&g<90&&b<90,y:(r,g,b)=>r>200&&g>190&&b<100,o:(r,g,b)=>r>200&&g>100&&g<175&&b<60,k:(r,g,b)=>r<70&&g<70&&b<80,br:(r,g,b)=>r>100&&r<175&&g>55&&g<115&&b>15&&b<75&&r>g+30&&g>b+10};
 const SPRFIN={'토끼':[['O',0,91,56,101,3,2]],'개구리':[['O',0,75,86,80,3,1]],'벌':[['O',0,79,86,84,4]],'공작새':[['G',40,70,100,91]],'게코':[['O',14,73,50,78,2],['O',58,73,96,78,2]],'해파리':[['V',0,74,72,75],['O',0,68,72,77,2]],'문어':[['O',0,70,87,79,4]],'햄스터':[['E',0,66,100,100]],'페럿':[['K',58,68,83,72,70,73],['U',70,58,92,66],['T',78,36,93,71]],'다람쥐':[['k',0,58,4,64]],'강아지':[['f',20,8,34,18,45,12,'o'],['T',80,38,98,67]],'기니피그':[['k',79,63,88,65],['k',78,65,88,75],['T',70,40,88,63]]};
 function cleanSpr(o,name){const ops=SPRCLN[name];if(!ops)return o;const w=o.width,h=o.height,im=o.getContext('2d').getImageData(0,0,w,h),d=im.data;
@@ -1931,7 +1931,7 @@ $("isc").addEventListener('pointerdown',e=>{const r=isCv.getBoundingClientRect()
   if((isZ==0||isZ==1)&&isHab.length){const h=isHab.find(h=>px>=h.x&&px<=h.x+h.w&&py>=h.y&&py<=h.y+h.h);if(h){isZ=h.z;islInit();sfxPop(620);vib(15);return}}
  for(const q of isAn){const b=q.bub;if(q.say>0&&b&&px>=b.x&&px<=b.x+b.w&&py>=b.y&&py<=b.y+b.h){nameBox(q.i);return}}
  for(let k=isAn.length-1;k>=0;k--){const a=isAn[k],w=a.sp.width*isSc,h=a.sp.height*isSc;if(px>=a.x-w/2&&px<=a.x+w/2&&py>=a.y-h-a.hop&&py<=a.y-a.hop){hit=a;break}}
- if(hit){hit.hv=150;hit.wait=1.2;hit.say=3.2;for(let q=0;q<3;q++)heart(hit.x+(Math.random()-.5)*30,hit.y-hit.sp.height*isSc);sfxPop(480+Math.random()*260);vib(15)}});
+ if(hit){hit.hv=(isZ==3&&ANIM[hit.i].n=='딱따구리')?(hit.wup=1,0):150;hit.wait=1.2;hit.say=3.2;for(let q=0;q<3;q++)heart(hit.x+(Math.random()-.5)*30,hit.y-hit.sp.height*isSc);sfxPop(480+Math.random()*260);vib(15)}});
 function petName(i){try{return (isl&&isl.names&&isl.names[i])||''}catch(e){return ''}}
 function nameBox(i){if(!isl.names)isl.names={};const old=document.getElementById('nmbox');if(old)old.remove();
  const o=document.createElement('div');o.id='nmbox';o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px';
@@ -2383,6 +2383,12 @@ function islDraw(dt){const g=isG,gm=islGeo(),{cx,cy,rx,ry}=gm,tt=performance.now
  const E=(x,y,a,b,f)=>{g.fillStyle=f;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()};
  const ord=[...isAn].sort((a,b)=>a.y-b.y);
  for(const a of ord){a.ph+=dt*7;a.wait-=dt;
+  const wp=isZ==3&&ANIM[a.i].n=='딱따구리';if(wp){const w0=a.sp.width*isSc,lo=isH*.52,hi=isH*.3;if(a.wy==null){a.wy=lo;a.wst=0}if(a.wup&&a.wst==0){a.wup=0;a.wst=1}a.wup=0;let pe=0,sh=0;
+   if(a.wst==1){a.wy=Math.max(hi,a.wy-dt*isH*.2);sh=Math.sin(tt*16)*1.3;if(a.wy<=hi){a.wst=2;a.wt=0}}
+   else if(a.wst==2){a.wt+=dt;if(Math.sin(tt*4)>-.3)pe=Math.abs(Math.sin(tt*20))*2.5*isSc;if(a.wt>4)a.wst=3}
+   else if(a.wst==3){a.wy=Math.min(lo,a.wy+dt*isH*.1);sh=Math.sin(tt*16)*1.3;if(a.wy>=lo)a.wst=0}
+   else{const pk=Math.pow(Math.max(0,Math.sin(tt*1.7)),8);if(pk>.15)pe=Math.abs(Math.sin(tt*20))*2.5*isSc}
+   a.x=isW*.915-w0/2+pe+sh*0;a.y=a.wy+sh;a.face=1;a.tx=a.ty=0;a.wait=9;a.pt=0}
   if(a.wait<=0&&a.tx==0&&a.ty==0){let bx,by;const toy=toyOf(a.i),own=toy&&isl.toys[toy.id]&&tz(toy)==isZ,nmA=ANIM[a.i].n,hp=homeOwned(nmA,'house')?homePlace(nmA,gm):null,mp=matPlace(nmA,gm),rr0=Math.random();
    if(hp&&rr0<(envHour()>=20||envHour()<6?.6:.22)){bx=hp.x;by=hp.y+5*isSc;a.pt=3}
    else if(mp&&rr0<.45){bx=mp.x;by=mp.y;a.pt=2}
@@ -2395,7 +2401,7 @@ function islDraw(dt){const g=isG,gm=islGeo(),{cx,cy,rx,ry}=gm,tt=performance.now
   if(a.play>0){a.play-=dt;if(a.hop==0&&a.hv<=0){a.hv=165}playFx(a,0);{const t=toyOf(a.i);if(t&&Math.random()<dt*2.2){const p=toyPos(t,gm);spark(p.x,p.y)}}}
   a.hv-=520*dt;a.hop=Math.max(0,a.hop+a.hv*dt);if(a.hop==0&&a.hv<0)a.hv=0;
   const w=a.sp.width*isSc,h=a.sp.height*isSc;let by2=0;if(a.sw)by2=Math.sin(a.ph*.35)*5;else if(mv&&a.hop==0)by2=-Math.abs(Math.sin(a.ph))*3;
-  if(!a.sw)E(a.x,a.y+1,w*.34,5*isSc,'rgba(120,80,20,.28)');
+  if(!a.sw&&!wp)E(a.x,a.y+1,w*.34,5*isSc,'rgba(120,80,20,.28)');
   g.save();g.translate(a.x,a.y-a.hop+by2);g.scale(a.face,a.rest>0?1+Math.sin(tt*2.2)*.03:1);g.drawImage(a.sp,-w/2,-h,w,h);g.restore();
   const pn=petName(a.i);
   if(a.say>0){a.say-=dt;const tn=(pn||tr(ANIM[a.i].n))+' ✏️';g.font='800 13px system-ui,sans-serif';const tw=g.measureText(tn).width+18,bx0=a.x-tw/2,by0=a.y-h-a.hop-32;a.bub={x:bx0,y:by0,w:tw,h:24};lateQ.push(()=>{g.font='800 13px system-ui,sans-serif';g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.roundRect(bx0,by0,tw,24,12);g.fill();g.fillStyle='#1d5c52';g.textAlign='center';g.textBaseline='middle';g.fillText(tn,a.x,by0+12)})}
