@@ -2430,7 +2430,7 @@ function islPanel(){const l=$("ipl");l.innerHTML='';const cand=[];for(let i=0;i<
   else{const b1=document.createElement('button');b1.textContent='💗 '+MOVE_H;if(hearts<MOVE_H)b1.className='dis';b1.onclick=()=>moveIn(i,'h');const b2=document.createElement('button');b2.textContent='🪙 '+MOVE_C;if(coins<MOVE_C)b2.className='dis';b2.onclick=()=>moveIn(i,'c');bs.appendChild(b1);bs.appendChild(b2)}
   r.appendChild(bs);l.appendChild(r)})}
 function moveIn(i,how){if(how=='h'){if(hearts<MOVE_H){gtoast('하트가 부족해요');return}hearts-=MOVE_H}else if(how=='c'){if(coins<MOVE_C){gtoast('코인이 부족해요');return}coins-=MOVE_C}
- isl.in[i]=1;isZ=zoneOf(i);refresh();save();$("ip").style.display="none";islInit();sfxPop(700);vib(30);const a=isSt[i];if(a){for(let q=0;q<6;q++)setTimeout(()=>heart(a.x+(Math.random()-.5)*40,a.y-a.sp.height*isSc,1),q*80)}gtoast(tr(ANIM[i].n)+' → '+tr(ZN[zoneOf(i)][0]))}
+ isl.in[i]=1;isZ=zoneOf(i);refresh();save();$("ip").style.display="none";islInit();sfxPop(700);vib(30);const a=isSt[i];if(a){for(let q=0;q<6;q++)setTimeout(()=>heart(a.x+(Math.random()-.5)*40,a.y-a.sp.height*isSc,1),q*80)}}
 function giftWait(){for(let i=0;i<PETN;i++)if(got[i]&&!isl.in[i]&&zoneOf(i)==isZ)return true;return false}
 function giftCand(){const o=[];for(let i=0;i<PETN;i++){if(!isl.in[i]||zoneOf(i)!=isZ)continue;const t=likeOf(ANIM[i].n);if(t&&!isl.toys[t.id])o.push([i,t])}return o}
 function giftPanel(){const l=$("ipl");l.innerHTML='';$("iph").textContent='🪙 '+coins;const cand=giftCand();
@@ -2438,7 +2438,7 @@ function giftPanel(){const l=$("ipl");l.innerHTML='';$("iph").textContent='🪙 
  cand.forEach(([i,t])=>{const r=document.createElement('div');r.className='ipr';const c=document.createElement('canvas');const sp=spriteCv(i);c.width=sp.width;c.height=sp.height;c.getContext('2d').drawImage(sp,0,0);r.appendChild(c);
   const m=document.createElement('div');m.className='ipm';const b0=document.createElement('b');b0.textContent=ANIM[i].n;const sm=document.createElement('small');sm.appendChild(document.createTextNode('좋아하는 것:'));sm.appendChild(document.createTextNode(' '));sm.appendChild(EN(t.e));sm.appendChild(document.createTextNode(' '));const sn=document.createElement('span');sn.textContent=t.n;sm.appendChild(sn);m.appendChild(b0);m.appendChild(sm);r.appendChild(m);
   const bs=document.createElement('div');bs.className='ipb';const b=document.createElement('button');b.textContent='🪙 '+TOY_C;if(coins<TOY_C)b.className='dis';b.onclick=()=>giveGift(i,t);bs.appendChild(b);r.appendChild(bs);l.appendChild(r)})}
-function giveGift(i,t){if(coins<TOY_C){gtoast('코인이 부족해요');return}coins-=TOY_C;isl.toys[t.id]=1;refresh();save();sfxPop(700);vib(30);const a=isSt[i];if(a){a.hv=140;for(let q=0;q<6;q++)setTimeout(()=>heart(a.x+(Math.random()-.5)*40,a.y-a.sp.height*isSc,1),q*80)}gtoast(t.e+' '+tr(ANIM[i].n)+' ← '+tr(t.n));giftPanel();islHead()}
+function giveGift(i,t){if(coins<TOY_C){gtoast('코인이 부족해요');return}coins-=TOY_C;isl.toys[t.id]=1;refresh();save();sfxPop(700);vib(30);const a=isSt[i];if(a){a.hv=140;for(let q=0;q<6;q++)setTimeout(()=>heart(a.x+(Math.random()-.5)*40,a.y-a.sp.height*isSc,1),q*80)}giftPanel();islHead()}
 $("isg").onclick=()=>{if(!giftCand().length&&!giftWait()){gtoast('모든 친구가 선물을 받았어요');return}$("ipti").textContent='선물';$("ipn").textContent='친구가 좋아하는 것을 선물해요';giftPanel();$("ip").style.display="flex"};
 $("isv").onclick=()=>{$("ipti").textContent='친구 데려오기';$("ipn").textContent='하트 5개 또는 코인으로 친구를 섬에 데려와요';islPanel();$("ip").style.display="flex"};$("ipx").onclick=()=>$("ip").style.display="none";
 
