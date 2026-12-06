@@ -2378,7 +2378,7 @@ function envOver(g,tt){if(isZ==0||isZ==5||isZ>=9)return;const h=12,t=envTint(h),
 const toyBnc={};
 function spark(x,y){heart(x+(Math.random()-.5)*34,y-6+(Math.random()-.5)*10)}
 function playFx(a,start){const t=toyOf(a.i);if(!t)return;const p=toyPos(t,islGeo()),tt0=performance.now()/1000;if(!['hammer','gun','kite','anchor'].includes(t.id))toyBnc[t.id]=tt0+.3;if(start){for(let q=0;q<4;q++)heart(a.x+(Math.random()-.5)*30,a.y-a.sp.height*isSc,1)}}
-function toyPos(t,gm){if(t.id=='hammer')return{x:isW*.945,y:isH*.36};return{x:gm.cx+t.sx*gm.rx*.85,y:gm.cy+t.sy*gm.ry*.8}}
+function toyPos(t,gm){if(t.id=='hammer')return{x:isW*.945,y:isH*.3-60*isSc};return{x:gm.cx+t.sx*gm.rx*.85,y:gm.cy+t.sy*gm.ry*.8}}
 function islDraw(dt){const g=isG,gm=islGeo(),{cx,cy,rx,ry}=gm,tt=performance.now()/1000;g.clearRect(0,0,isW,isH);islScene(g,gm,tt);
  const E=(x,y,a,b,f)=>{g.fillStyle=f;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()};
  const ord=[...isAn].sort((a,b)=>a.y-b.y);
