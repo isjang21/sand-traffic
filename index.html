@@ -1132,7 +1132,7 @@ Object.keys(DECO).forEach(n=>{const f=BGP[n];BGP[n]=(g,C,h)=>{f(g,C,h);if(C.np)r
 
 
 function drawPic(){const im=px2.createImageData(W,H),d=im.data;let n=0;for(let i=0;i<W*H;i++){const ch=sand[i];if(!ch)continue;n++;const c=RGB[ch],j=i*4;let hh=Math.imul(i^(i>>>7),2246822519);hh^=hh>>>13;hh=Math.imul(hh,3266489917);const nz=((hh>>>0)%13)-6;d[j]=c[0]+nz;d[j+1]=c[1]+nz;d[j+2]=c[2]+nz;d[j+3]=255}px2.putImageData(im,0,0);pc=tot-n}
-function toast(t){const e=$("toast");e.textContent=t;e.style.display="flex";$("cp").style.display="none";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3000)}
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="flex";$("cp").style.display="none";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",t=="선착장이 다 찼습니다."?2000:3000)}
 function used(){return cars.filter(c=>c.s==1).length+queue.filter(c=>!c.tmp).length+pend.filter(c=>!c.tmp).length}
 bd.addEventListener("pointerdown",e=>{
  if(won)return;const r=bd.getBoundingClientRect(),i=Math.floor((e.clientY-r.top)/cs)*C+Math.floor((e.clientX-r.left)/cs);
