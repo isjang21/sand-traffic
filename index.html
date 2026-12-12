@@ -1136,7 +1136,7 @@ function toast(t){const e=$("toast");e.textContent=t;e.style.display="flex";$("c
 function used(){return cars.filter(c=>c.s==1).length+queue.filter(c=>!c.tmp).length+pend.filter(c=>!c.tmp).length}
 bd.addEventListener("pointerdown",e=>{
  if(won)return;const r=bd.getBoundingClientRect(),i=Math.floor((e.clientY-r.top)/cs)*C+Math.floor((e.clientX-r.left)/cs);
- const idle=cars.filter(c=>c.s==0),c=idle.find(c=>cells(c).includes(i));if(!c){if(mode=='w'){cancelWind();toast('취소했어요')}return}
+ const idle=cars.filter(c=>c.s==0),c=idle.find(c=>cells(c).includes(i));if(!c){if(mode=='w'){cancelWind()}return}
  if(mode=="w"){windGo(c);return}
  const occ=new Set(idle.flatMap(cells));
  if(!ahead(c).every(j=>!occ.has(j))){c.sh=0.35;return}
@@ -1268,7 +1268,7 @@ const BR=20;let aimOn=false;
 function picRect(){return pic.getBoundingClientRect()}
 function inPic(x,y){const r=picRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
 function aimShow(x,y){const r=picRect(),d=2*BR/W*r.width,a=$("aim");a.style.width=a.style.height=d+"px";a.style.left=(x-d/2)+"px";a.style.top=(y-d/2)+"px";a.style.display="block"}
-function showShovel(){if(won||lost)return;mode=null;const ks=[...new Set(queue.filter(c=>c.got<c.cap).map(c=>c.k))].filter(k=>sand.includes(k));if(!ks.length){toast('선착장 배가 받을 모래가 없어요');return}
+function showShovel(){if(won||lost)return;mode=null;$("toast").style.display="none";const ks=[...new Set(queue.filter(c=>c.got<c.cap).map(c=>c.k))].filter(k=>sand.includes(k));if(!ks.length){toast('선착장 배가 받을 모래가 없어요');return}
  const p=$("cp");p.innerHTML="";p.style.display="flex";p.style.top="-44px";p.style.bottom="auto";p.style.background="#1d3b52";const t=document.createElement("span");t.textContent="🧨 터뜨릴 색을 골라요";t.style.cssText="color:#fff;font-weight:800;font-size:13px";p.appendChild(t);
  ks.forEach(k=>{const d=document.createElement("div");d.className="chip";d.style.background=COL[k];d.onclick=()=>shovelGo(k);p.appendChild(d)});
  const x=document.createElement("button");x.textContent="✕";x.onclick=()=>p.style.display="none";p.appendChild(x)}
@@ -1280,7 +1280,7 @@ function shovelGo(k){const ts=queue.filter(c=>c.k==k&&c.got<c.cap);if(!ts.length
  const r=picRect(),lr=rd.getBoundingClientRect(),gr=[];for(let i=0;i<22;i++)gr.push({sx:r.left+Math.random()*r.width,sy:r.top+r.height*(.3+Math.random()*.6),dx:lr.left+lr.width*(.15+Math.random()*.7),dy:lr.top+lr.height/2,dl:Math.random()*.3});
  fx2.push({k:'shovel',t:0,d:.9,gr,col:COL[k]});toast('펑! 모래가 배에 실렸어요!')}
 function cancelWind(){if(mode=='w'){mode=null;const q=$("cp");q.style.display="none";q.style.top="";q.style.bottom="";q.style.background=""}$("ib_w").classList.remove('on')}
-function showWind(){if(won||lost)return;$("cp").style.display="none";if(!cars.some(c=>c.s==0)){toast('남은 배가 없어요');return}if(used()>=MAXS){toast('선착장에 빈자리가 없어요');return}mode='w';$("ib_w").classList.add('on');{const p=$("cp");p.innerHTML="";p.style.display="flex";p.style.top="-44px";p.style.bottom="auto";p.style.background="#1d3b52";const w=document.createElement("div");w.style.cssText="color:#fff;font-weight:800;font-size:13px;text-align:center;line-height:1.35";const t=document.createElement("div");t.style.cssText="display:flex;align-items:center;justify-content:center;gap:8px";const wi=$("ib_w").querySelector("svg").cloneNode(true);wi.setAttribute("width",30);wi.setAttribute("height",30);wi.style.flex="none";const wt=document.createElement("span");wt.textContent="원하는 색의 배를 호루라기로 호출하세요!";t.appendChild(wi);t.appendChild(wt);w.appendChild(t);p.appendChild(w);clearTimeout(showWind.t);showWind.t=setTimeout(()=>{if(mode=='w')p.style.display="none"},3000)}}
+function showWind(){if(won||lost)return;$("cp").style.display="none";$("toast").style.display="none";if(!cars.some(c=>c.s==0)){toast('남은 배가 없어요');return}if(used()>=MAXS){toast('선착장에 빈자리가 없어요');return}mode='w';$("ib_w").classList.add('on');{const p=$("cp");p.innerHTML="";p.style.display="flex";p.style.top="-44px";p.style.bottom="auto";p.style.background="#1d3b52";const w=document.createElement("div");w.style.cssText="color:#fff;font-weight:800;font-size:13px;text-align:center;line-height:1.35";const t=document.createElement("div");t.style.cssText="display:flex;align-items:center;justify-content:center;gap:8px";const wi=$("ib_w").querySelector("svg").cloneNode(true);wi.setAttribute("width",30);wi.setAttribute("height",30);wi.style.flex="none";const wt=document.createElement("span");wt.textContent="원하는 색의 배를 호루라기로 호출하세요!";t.appendChild(wi);t.appendChild(wt);w.appendChild(t);p.appendChild(w);clearTimeout(showWind.t);showWind.t=setTimeout(()=>{if(mode=='w')p.style.display="none"},3000)}}
 function windGo(c){if(used()>=MAXS){toast("선착장에 빈자리가 없어요");return}
  const br=bd.getBoundingClientRect(),cc=cells(c)[0],bx0=br.left+((cc%C)+.5)*cs,by0=br.top+(Math.floor(cc/C)+.5)*cs;
  c.s=2;pend.push(c);cancelWind();useItem('w');sfxWhistle();vib(30);
@@ -1323,7 +1323,7 @@ $("sdx").onclick=closeShop;
 $("sa").onclick=()=>openShop('p');
 $("ib_d").onclick=()=>{cancelWind();$("cp").style.display="none";if(items.d>0){activate('d');return}openShop('d')};
 $("ib_v").onclick=()=>{cancelWind();$("cp").style.display="none";if(items.v>0){activate('v');return}openShop('v')};
-$("ib_w").onclick=()=>{$("cp").style.display="none";if(mode=='w'){cancelWind();toast('취소했어요');return}if(items.w>0){activate('w');return}openShop('w')};
+$("ib_w").onclick=()=>{$("cp").style.display="none";if(mode=='w'){cancelWind();return}if(items.w>0){activate('w');return}openShop('w')};
 function showStuck(){if(ST)ST.k++;paused=true;$("ev1").style.display=$("ev2").style.display='none';$("evt").innerHTML="🚧 다른 색 모래에 막혀 있어요!";$("ev1").textContent="🪙 100 코인으로 선착장 +1 (보유 "+coins+")";adP=0;$("ev2").textContent=adPTxt();$("ev").style.display="flex"}
 function resume(){MAXS++;buyN++;idle=0;queue.forEach(c=>c.laps=0);paused=false;$("ev").style.display="none";refresh()}
 $("ev1").onclick=()=>{if(coins<100){$("ev1").textContent="코인이 부족해요 (보유 "+coins+")"}else{coins-=100;resume()}};
