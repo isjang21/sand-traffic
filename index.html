@@ -1140,7 +1140,7 @@ bd.addEventListener("pointerdown",e=>{
  if(mode=="w"){windGo(c);return}
  const occ=new Set(idle.flatMap(cells));
  if(!ahead(c).every(j=>!occ.has(j))){c.sh=0.35;return}
- if(used()>=MAXS){toast("선착장이 다 찼습니다.");sfxBlock();c.sh=0.35;return}
+ if(used()>=MAXS){sfxBlock();c.sh=0.35;return}
  c.s=1;sfxVroom()});
 function dist(c){return c.d=="U"?c.y+c.L:c.d=="D"?R-c.y:c.d=="L"?c.x+c.L:C-c.x}
 let RIM=0;function rr(x,y,w,h,r){bx.beginPath();bx.roundRect(x,y,w,h,r);bx.fill();if(RIM){bx.strokeStyle='rgba(255,255,255,.5)';bx.lineWidth=1;bx.stroke()}}
