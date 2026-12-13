@@ -1318,7 +1318,7 @@ $("sd0").onclick=()=>{const k=shopCtx;closeShop();activate(k)};
 $("sd1").onclick=()=>{if(shopCtx=='a'){closeShop();if(noAds){gtoast('이미 광고가 제거되어 있어요');return}noAds=true;save();drawShop();gtoast('광고가 제거됐어요!');return}{const pr=ITEM_C;if(coins<pr){$("sd1").textContent='코인이 부족해요 (보유 '+coins+')';return}coins-=pr;refresh();grantShop()}};
 $("sd2").onclick=()=>{if(shopCtx=='a'){closeShop();gtoast(noAds?'이미 광고가 제거되어 있어요':'복원할 구매가 없어요');return}fakeAd('rew',ok=>{if(!ok){gtoast("광고를 끝까지 봐야 보상을 받아요");return}grantShop()})};
 $("sdx").onclick=closeShop;
-$("ib_d").onclick=()=>{cancelWind();$("cp").style.display="none";if(won||lost)return;if(!queue.some(c=>c.got<c.cap&&sand.includes(c.k))){toast('선착장에 배가 없어요');return}if(items.d>0){activate('d');return}openShop('d')};
+$("ib_d").onclick=()=>{cancelWind();$("cp").style.display="none";if(won||lost)return;if(items.d>0){activate('d');return}openShop('d')};
 $("ib_v").onclick=()=>{cancelWind();$("cp").style.display="none";if(won||lost)return;if(cars.filter(c=>c.s==0).length<2){toast('섞을 배가 없어요');return}if(used()>=MAXS){toast('선착장에 빈자리가 없어요');return}if(items.v>0){activate('v');return}openShop('v')};
 $("ib_w").onclick=()=>{$("cp").style.display="none";if(mode=='w'){cancelWind();return}if(won||lost)return;if(!cars.some(c=>c.s==0)){toast('남은 배가 없어요');return}if(used()>=MAXS){toast('선착장에 빈자리가 없어요');return}if(items.w>0){activate('w');return}openShop('w')};
 function showStuck(){if(ST)ST.k++;paused=true;$("evt").innerHTML="🚧 다른 색 모래에 막혀 있어요!";$("ev").style.display="flex"}
