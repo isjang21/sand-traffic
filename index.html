@@ -1273,7 +1273,7 @@ function showShovel(){if(won||lost)return;mode=null;$("toast").style.display="no
  const x=document.createElement("button");x.textContent="✕";x.onclick=()=>p.style.display="none";p.appendChild(x)}
 function fillBoat(c){let need=c.cap-c.got;const k=c.k;for(let i=W*H-1;i>=0&&need>0;i--)if(sand[i]==k){sand[i]='';need--;c.got++;c.vis++}for(let x=0;x<W;x++)dirty.add(x);drawPic();hud();sfxShovel();const r=picRect(),lr=rd.getBoundingClientRect(),gr=[];for(let i=0;i<22;i++)gr.push({sx:r.left+Math.random()*r.width,sy:r.top+r.height*(.3+Math.random()*.6),dx:lr.left+lr.width*(.15+Math.random()*.7),dy:lr.top+lr.height/2,dl:Math.random()*.3});fx2.push({k:'shovel',t:0,d:.9,gr,col:COL[k]})}
 function shovelGo(k){const ts=queue.filter(c=>c.k==k&&c.got<c.cap);if(!ts.length){toast('선착장에 그 색 배가 없어요');return}
- let moved=0;for(const c of ts){let need=c.cap-c.got;for(let i=W*H-1;i>=0&&need>0;i--)if(sand[i]==k){sand[i]="";need--;c.got++;c.vis++;moved++}}
+ let avail=0;for(let i=0;i<W*H;i++)if(sand[i]==k)avail++;const ord=ts.map((c,j)=>({c,j,n:c.cap-c.got})).sort((x,y)=>y.n-x.n||x.j-y.j);const pick=(ord.find(o=>o.n<=avail)||ord[0]).c;let moved=0;for(const c of [pick]){let need=c.cap-c.got;for(let i=W*H-1;i>=0&&need>0;i--)if(sand[i]==k){sand[i]="";need--;c.got++;c.vis++;moved++}}
  if(!moved){toast('퍼 담을 모래가 없어요');return}
  $("cp").style.display="none";for(let x=0;x<W;x++)dirty.add(x);drawPic();hud();useItem('d');sfxShovel();vib(30);
  const r=picRect(),lr=rd.getBoundingClientRect(),gr=[];for(let i=0;i<22;i++)gr.push({sx:r.left+Math.random()*r.width,sy:r.top+r.height*(.3+Math.random()*.6),dx:lr.left+lr.width*(.15+Math.random()*.7),dy:lr.top+lr.height/2,dl:Math.random()*.3});
