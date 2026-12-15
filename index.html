@@ -253,7 +253,7 @@ html[lang=ko] body{word-break:keep-all;overflow-wrap:break-word}
 .wbig.sm{height:46px;font-size:15px;border:3px solid #bfe3d6;background:transparent;color:#1d5c52;box-shadow:none}
 #wih{width:100%;border-radius:20px;border:5px solid #fff;image-rendering:pixelated;display:block;margin:0 0 12px;background:#cfeee6}
 #is{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:#7fdcf0;color:#0b4560;padding-bottom:calc(52px + var(--sb))}
-#ish{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:max(14px,env(safe-area-inset-top)) 14px 6px;position:relative;z-index:2}
+#ish{pointer-events:none;z-index:3 !important;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:max(14px,env(safe-area-inset-top)) 14px 6px;position:relative;z-index:2}
 #ish b{white-space:nowrap;font-size:20px;color:#fff;text-shadow:0 2px 0 rgba(0,70,110,.35)}
 #isk{position:absolute;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);margin-top:6px;white-space:nowrap;background:none;padding:6px 0;font-weight:900;font-size:13px;color:#1d5c52;text-shadow:0 1px 0 rgba(255,255,255,.8)}
 #isc{flex:1;min-height:0;width:100%;display:block;touch-action:manipulation}
@@ -267,7 +267,7 @@ html[lang=ko] body{word-break:keep-all;overflow-wrap:break-word}
 #izt button i{font-style:normal;margin-left:2px;background:#ff6196;color:#fff;border-radius:8px;padding:0 5px;font-size:10px}
 #ish2{display:none!important;position:absolute;right:10px;top:100%;margin-top:8px;z-index:3;background:#fff;border-radius:999px;padding:5px 10px;font-weight:900;font-size:13px;color:#d6306a;box-shadow:0 3px 0 rgba(0,70,110,.2);white-space:nowrap}
 #isb{gap:10px;padding:0 12px}
-#isf,#isg{white-space:nowrap;flex:0 1 auto}#ishr{display:flex;align-items:center;gap:8px}
+#isf,#isg{white-space:nowrap;flex:0 1 auto}#ishr{display:flex;align-items:center;gap:8px;pointer-events:auto}
 #isg{height:44px;padding:0 18px;border-radius:999px;border:3px solid #fff;background:linear-gradient(#ff9fc0,#ff6f9f);color:#fff;font-weight:900;font-size:16px;box-shadow:0 4px 0 #c24a78}
 #isd{height:44px;padding:0 18px;border-radius:999px;border:3px solid #fff;background:linear-gradient(#c9a8f0,#9a72dd);color:#fff;font-weight:900;font-size:16px;box-shadow:0 4px 0 #6f4cb5;white-space:nowrap;flex:0 1 auto}
 #isg.dis{background:#b8c9cf;box-shadow:0 4px 0 #8da0a6;opacity:.9}
@@ -1946,7 +1946,8 @@ function islInit(){isCv=$("isc");isG=isCv.getContext('2d');const r=isCv.getBound
 function islHead(){const n=gotN();$("isk").textContent='🐾 '+n+'/'+PETN;$("ish2").textContent='💗 '+hearts;
  const cnt=[0,0,0,0,0,0,0,0];for(const i in isl.in)if(isl.in[i])cnt[zoneOf(+i)]++;
  $("izt").innerHTML='';if(isZ==5||(isZ>=9&&isZ<16)){const pz=PARENT[isZ]||0,b=document.createElement('button');b.textContent=pz==1?'농장으로':'집으로';b.className='on';b.onclick=()=>{isZ=pz;islInit()};$("izt").appendChild(b)};if(!(isZ==5||(isZ>=9&&isZ<16))){const e=document.createElement('button');e.textContent='나가기';e.onclick=()=>goTab(3);$("izt").appendChild(e)}
- const f=$("isf"),has=zoneN()>0;{const hu=Object.keys(isl.in).filter(k=>isl.in[k]&&zoneOf(+k)==isZ&&!fedOn(+k)).length;f.textContent='먹이'}f.className=has?'':'dis';f.style.display='';const gb=$("isg");gb.style.display='';gb.className=has&&(giftCand().length||giftWait())?'':'dis'}
+ const f=$("isf"),has=zoneN()>0;{const hu=Object.keys(isl.in).filter(k=>isl.in[k]&&zoneOf(+k)==isZ&&!fedOn(+k)).length;f.textContent='먹이'}f.className=has?'':'dis';f.style.display='';const gb=$("isg");gb.style.display='';gb.className=has&&(giftCand().length||giftWait())?'':'dis';alignIsv()}
+function alignIsv(){const a=document.querySelector('#izt button'),v=$('isv');if(!a||!v)return;v.style.position='relative';v.style.top='0px';const d=(a.getBoundingClientRect().top+a.offsetHeight/2)-(v.getBoundingClientRect().top+v.offsetHeight/2);if(Math.abs(d)<40)v.style.top=d+'px'}addEventListener('resize',()=>{try{alignIsv()}catch(e){}})
 function sfxTick(){if(!AC||muted)return;const t=AC.currentTime,o=sg||mg,z=AC.createOscillator(),g=AC.createGain();z.type='triangle';z.frequency.setValueAtTime(1500,t);z.frequency.exponentialRampToValueAtTime(900,t+.04);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);z.connect(g);g.connect(o);z.start(t);z.stop(t+.07)}
 function sfxPop(f){if(!AC||muted)return;const t=AC.currentTime,o=sg||mg,z=AC.createOscillator(),g=AC.createGain();z.type='sine';z.frequency.setValueAtTime(f||520,t);z.frequency.exponentialRampToValueAtTime((f||520)*1.7,t+.1);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);z.connect(g);g.connect(o);z.start(t);z.stop(t+.18)}
 let dgIdx=null,isHi=null;
