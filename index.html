@@ -87,7 +87,7 @@ button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:7px 14px
 #dgg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dcd{background:#1c4a52;border:2px solid #2f6b74;border-radius:14px;padding:6px 6px 8px;text-align:center;position:relative}
 .dcd canvas{width:100%;display:block;border-radius:9px;image-rendering:pixelated}
-.dcd.lk canvas{filter:brightness(0) opacity(.5)}
+.dcd.lk canvas{filter:brightness(0) invert(.88) sepia(.45) hue-rotate(95deg) saturate(1.1)}
 .dcd .q{position:absolute;left:0;right:0;top:22%;font-size:34px;font-weight:800;color:#cfe;opacity:.9}
 .dcd .nm{margin-top:5px;font-size:14px;font-weight:800}
 .dcd .st{font-size:11px;opacity:.75;aspect-ratio:auto;background:none;border:0;border-radius:0;display:block;margin-top:2px}
@@ -174,7 +174,7 @@ html[lang=ko] body{word-break:keep-all;overflow-wrap:break-word}
 @keyframes bl{50%{opacity:.25}}
 #spi{position:absolute;left:14px;top:max(14px,env(safe-area-inset-top));height:42px;padding:0 14px;border-radius:12px;border:2px dashed #1d5c52;background:rgba(255,255,255,.6);color:#1d5c52;font-weight:800;font-size:13px}
 #gt{position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:130;background:rgba(0,0,0,.78);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;font-weight:800;display:none;white-space:nowrap}
-#dg{padding-bottom:96px}
+#dg{padding-bottom:96px}#dg{background:linear-gradient(#a8ecd9,#ffeec2);color:#1d5c52}#dgc{display:none}#dgt button{background:#fff;color:#1d5c52;font-weight:800}#dgt button.on{background:#2f7de1;color:#fff;border-color:#bcd8ff}#dgp{background:rgba(255,255,255,.7)}.dcd{background:#fff;border-color:#cfe8e2}.dcd .q{color:#7fb3a8;opacity:1}.dcd .st{opacity:.7}#dgr{border-color:#8ec4b8;color:#4f8a80}
 #dgd{z-index:90}
 #dgi{font-size:15px;font-weight:700;opacity:.9;max-width:80vw;text-align:center;line-height:1.5}
 #nxh{display:none!important}#nx{min-width:150px;padding:9px 20px;font-size:19px;border-radius:24px;border:3px solid #fff;background:linear-gradient(#ff90b8,#ff6196);color:#fff;text-shadow:0 2px 0 rgba(150,30,80,.65);box-shadow:0 0 20px rgba(255,122,168,.7),0 6px 0 #c9487a}
@@ -1594,7 +1594,7 @@ function drawDg(){const n=gotN(),lst=[];for(let i=0;i<PETN;i++)lst.push(i);lst.s
  {l.style.display="none";g.style.display="grid";$("dgp").firstChild.style.width=n/PETN*100+"%";$("dgc").textContent="구한 동물 "+n+" / "+PETN+(n==PETN?"  모두 구했어요!":"\n레벨을 클리어하면 도감에 등록돼요");
   for(const i of lst.filter(i=>grpOfI(i)==dgTab)){const a=ANIM[i],d=document.createElement('div'),ok=!!got[i];d.className='dcd '+(ok?'ok':'lk');
    const c=document.createElement('canvas');c.width=130;c.height=100;c.getContext('2d').drawImage(artCv(i),0,0);d.appendChild(c);
-   if(!ok){d.classList.remove('lk');{const q=document.createElement('div');q.className='q';q.textContent='?';d.appendChild(q);c.style.filter='brightness(0) opacity(.5)'}}
+   if(!ok){d.classList.remove('lk');{const q=document.createElement('div');q.className='q';q.textContent='?';d.appendChild(q);c.style.filter='brightness(0) invert(.88) sepia(.45) hue-rotate(95deg) saturate(1.1)'}}
    const nm=document.createElement('div');nm.className='nm';nm.textContent=ok?a.n:'???';d.appendChild(nm);const st=document.createElement('div');st.className='st';{st.innerHTML='';const lk=likeOf(a.n);[['먹이:',ok?FAV[a.n]:'???']].forEach(q=>{const l=document.createElement('div');l.appendChild(document.createTextNode(q[0]+' '));const v=document.createElement('span');v.textContent=q[1];l.appendChild(v);if(q[2]){l.appendChild(document.createTextNode(' '));l.appendChild(EN(q[2]))};st.appendChild(l)})}d.appendChild(st);
    if(ok)d.onclick=()=>{const cv=$("dgd").querySelector('canvas'),x=cv.getContext('2d');blinkOn(cv,i,()=>$("dgd").style.display!="none");$("dgn").textContent=a.n;$("dgi").innerHTML=(INTRO[i]||"")+'<br><span style="font-size:15px;opacity:.9">먹이: <span>'+(FAV[a.n]||'')+'</span></span>';const tq=likeOf(a.n),sb=$("dgsp");setSp(tq);dgIdx=i;$("dgd").querySelector("canvas").style.cursor=isl.in[i]?"pointer":"default";$("dgd").style.display="flex"};
    g.appendChild(d)}}
