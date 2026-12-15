@@ -2227,8 +2227,8 @@ function drawHouse(g,h,x,y,w,hh){const L=2.5,dark='#3a2a22';g.lineJoin='round';g
   if(h.a=='고양이'){g.fillStyle='#fff';[[-.05,0],[.05,0],[0,-.05]].forEach(p=>{g.beginPath();g.arc(x+p[0]*w,y-hh*.74+p[1]*w,w*.025,0,7);g.fill()});g.beginPath();g.arc(x,y-hh*.7,w*.04,0,7);g.fill()}
   else{g.fillStyle='#fff';g.fillRect(x-w*.1,y-hh*.78,w*.2,hh*.06);[-1,1].forEach(q=>{g.beginPath();g.arc(x+q*w*.1,y-hh*.78,w*.035,0,7);g.arc(x+q*w*.1,y-hh*.72,w*.035,0,7);g.fill()})}}
 }
-function homePlace(n,gm){const hs=HOUSES.filter(h=>h.k=='house'&&hpOn(h)&&homeZ(h)==isZ),m=hs.length,i=hs.findIndex(h=>h.a==n);if(i<0)return null;const sp=Math.min(gm.rx*.55,100*isSc);return{x:gm.cx+(i-(m-1)/2)*sp,y:isZ==9||isZ==11?isH*.76:gm.cy-gm.ry*.7,w:84*isSc,h:74*isSc,h0:hs[i]}}
-function matPlace(n,gm){const h=homeOwned(n,'mat');if(!h||homeZ(h)!=isZ)return null;const ms=HOUSES.filter(q=>q.k=='mat'&&hpOn(q)&&homeZ(q)==isZ),mi=Math.max(0,ms.findIndex(q=>q.id==h.id)),sp=Math.min(gm.rx*.6,100*isSc);return{x:gm.cx+(mi-(ms.length-1)/2)*sp,y:isZ==9||isZ==11?isH*.83:gm.cy+gm.ry*.5+12*isSc,w:70*isSc,h0:h}}
+function homePlace(n,gm){const hs=HOUSES.filter(h=>h.k=='house'&&homeZ(h)==isZ),m=hs.length,i=hs.findIndex(h=>h.a==n);if(i<0||!hpOn(hs[i]))return null;const sp=Math.min(gm.rx*.55,100*isSc);return{x:gm.cx+(i-(m-1)/2)*sp,y:isZ==9||isZ==11?isH*.76:gm.cy-gm.ry*.7,w:84*isSc,h:74*isSc,h0:hs[i]}}
+function matPlace(n,gm){const h=homeOwned(n,'mat');if(!h||homeZ(h)!=isZ)return null;const ms=HOUSES.filter(q=>q.k=='mat'&&homeZ(q)==isZ),mi=Math.max(0,ms.findIndex(q=>q.id==h.id)),sp=Math.min(gm.rx*.6,100*isSc);return{x:gm.cx+(mi-(ms.length-1)/2)*sp,y:isZ==9||isZ==11?isH*.83:gm.cy+gm.ry*.5+12*isSc,w:70*isSc,h0:h}}
 function drawHomes(g,gm){for(const h of HOUSES){if(!hpOn(h)||homeZ(h)!=isZ)continue;if(h.k=='mat'){const p=matPlace(h.a,gm);if(p)drawMat(g,h,p.x,p.y,p.w)}}
  for(const h of HOUSES){if(h.k!='house'||!hpOn(h)||homeZ(h)!=isZ)continue;const p=homePlace(h.a,gm);if(p)drawHouse(g,h,p.x,p.y,p.w,p.h)}}
 const SR=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
