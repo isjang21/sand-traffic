@@ -217,7 +217,7 @@ html[lang=ko] body{word-break:keep-all;overflow-wrap:break-word}
 .ml{margin-top:6px;font-weight:900;font-size:14px;color:#0b4560;text-shadow:0 1px 0 rgba(255,255,255,.7)}
 .ml small{display:block;font-size:11px;font-weight:800;opacity:.85}
 .mb{position:absolute;left:-6px;top:-8px;font-size:34px;animation:mbob 2.4s ease-in-out infinite;pointer-events:none}
-#wlh{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + var(--sb,0px));background:rgba(255,255,255,.94);color:#1d5c52;font-weight:900;font-size:13px;padding:7px 14px;border-radius:999px;box-shadow:0 3px 0 rgba(0,70,110,.22);pointer-events:none;z-index:5;transition:opacity .25s;animation:wbob 1.4s ease-in-out infinite;white-space:nowrap}
+#wlh{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + var(--sb,0px));line-height:0;pointer-events:none;z-index:5;transition:opacity .25s;animation:wbob 1.4s ease-in-out infinite;filter:drop-shadow(0 2px 2px rgba(0,70,110,.25))}
 @keyframes wbob{50%{transform:translateX(-50%) translateY(-4px)}}
 @keyframes mbob{50%{transform:translateY(-5px) rotate(-6deg)}}
 
@@ -305,7 +305,7 @@ html[lang=ko] body{word-break:keep-all;overflow-wrap:break-word}
  <div id="dgd"><canvas width="130" height="100"></canvas><div id="dgn"></div><div id="dgi"></div><button id="dgsp" style="display:none">🛒 좋아하는 것 보러 가기</button><button id="dgdx" aria-label="닫기">✕</button></div>
  <div id="pz"><div id="pzb"><div id="pzt">일시정지</div><button id="pzx">✕</button><div id="pzs"><button id="pm">🎵</button><button id="pv">🔊</button></div><div id="pzr"><button id="pe">종료</button><button id="pc2">계속</button></div></div></div>
  <div id="sh"><div id="shh"><b></b><span id="shc"></span></div><div id="sht"></div><div id="shl"></div></div>
- <div id="wl"><div class="wh"><b></b><span id="wlc" style="font-weight:800"></span></div><div id="wls"></div><div id="wlh">⬇ 아래로 내려 보세요</div></div>
+ <div id="wl"><div class="wh"><b></b><span id="wlc" style="font-weight:800"></span></div><div id="wls"></div><div id="wlh"><svg viewBox="0 0 40 24" width="40" height="24"><path d="M5 5l15 14L35 5" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 5l15 14L35 5" fill="none" stroke="#1d5c52" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
  <div id="wi"><div class="wh"><button class="bk" id="wib">← 뒤로</button><b id="wit"></b><span style="width:70px"></span></div><canvas id="wih" width="130" height="100"></canvas><div id="wid" style="text-align:center;font-weight:700;line-height:1.5;font-size:14px;margin-bottom:12px"></div><div class="wgr" id="wig"></div><div class="wbx" id="wil"></div><button class="wbig dis" id="wib1">₩ 앱 출시 후 열려요</button><button class="wbig sm" id="wib2"></button></div>
  <div id="wm"><div class="wh"><button class="bk" id="wmb">← 뒤로</button><b id="wmt"></b><span id="wmn" style="width:70px;text-align:right;font-weight:800"></span></div><div class="wbar"><i id="wmp"></i></div><div class="wgr" id="wmg"></div><div class="wsec" id="wmh"></div><div class="wlv" id="wmv"></div><div class="wsec">스페셜 (업데이트)</div><div class="wsp"><div class="th">⭐</div><div style="flex:1" id="wms"></div><span style="font-size:13px;color:#d6572f">곧 열려요</span></div><button class="wbig" id="wmgo"></button></div>
  <div id="tb"><button data-t="1" aria-label="홈"><b>🏠</b></button><button data-t="2" aria-label="도감"><b>📖</b></button><button data-t="3" aria-label="지도"><b>🧭</b></button><button data-t="0" aria-label="상점"><b>🛒</b></button></div>
@@ -1866,7 +1866,7 @@ function canFr(i,fr){const k=i+'_'+fr;if(CANC[k])return CANC[k];const b=spriteCv
  const ang=fr==1?[-2.75,-2.45,-2.15,-1.85,-1.55]:fr==3?[.39,.69,.99,1.29,1.59]:[2.15,2.45,2.75,3.05,3.35];
  const sh=pxl(W,H,x=>{x.fillStyle='#000';ang.forEach((an,q)=>{const L=(fr==1?40:fr==3?32:36)*(q==0||q==4?.82:1);x.beginPath();x.ellipse(SX+Math.cos(an)*L/2,SY+Math.sin(an)*L/2,L/2,6,an,0,7);x.fill()});x.beginPath();x.arc(SX,SY,7,0,7);x.fill()});
  const dk=document.createElement('canvas');dk.width=W;dk.height=H;const dg=dk.getContext('2d');dg.drawImage(sh,0,0);dg.globalCompositeOperation='source-in';dg.fillStyle='#23232b';dg.fillRect(0,0,W,H);
- const ol=document.createElement('canvas');ol.width=W;ol.height=H;const olg=ol.getContext('2d');for(const[ox,oy]of[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,1],[-1,1],[1,-1]])olg.drawImage(dk,ox,oy);olg.globalCompositeOperation='destination-out';olg.drawImage(bc,PX,PT);og.drawImage(ol,0,0);
+ const ol=document.createElement('canvas');ol.width=W;ol.height=H;const olg=ol.getContext('2d');for(let ox=-2;ox<=2;ox++)for(let oy=-2;oy<=2;oy++)if(ox*ox+oy*oy<=5&&(ox||oy))olg.drawImage(dk,ox,oy);olg.globalCompositeOperation='destination-out';olg.drawImage(bc,PX,PT);og.drawImage(ol,0,0);
  const fl=document.createElement('canvas');fl.width=W;fl.height=H;const fg=fl.getContext('2d');fg.drawImage(sh,0,0);fg.globalCompositeOperation='source-in';fg.fillStyle='#ffe81a';fg.fillRect(0,0,W,H);og.drawImage(fl,0,0);
  og.strokeStyle='#d9a800';og.lineWidth=1;ang.forEach(an=>{og.beginPath();og.moveTo(SX+Math.cos(an)*9,SY+Math.sin(an)*9);og.lineTo(SX+Math.cos(an)*28,SY+Math.sin(an)*28);og.stroke()});
  return CANC[k]=o}
