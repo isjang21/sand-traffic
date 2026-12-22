@@ -2167,7 +2167,7 @@ function drawWorlds(){const l=$("wls");l.innerHTML='';refresh();$("wlc").textCon
  VZ.forEach((k,vi)=>{const z=ZN[k],p=pos(vi),e=document.createElement('div');e.className='mn';e.style.left=p.x+'%';e.style.top=p.y+'px';
   const c=document.createElement('div');c.className='mi';const cv=document.createElement('canvas');cv.width=130;cv.height=100;const ri=ANIM.findIndex(a=>a.n==REP[k]);if(ri>=0)cv.getContext('2d').drawImage(artCv(ri),0,0);c.appendChild(cv);e.appendChild(c);
   let tot=0,mine=0;for(let i=0;i<PETN;i++)if(zoneOf(i)==k||PARENT[zoneOf(i)]==k){tot++;if(isl.in[i])mine++}
-  const t=document.createElement('div');t.className='ml';t.innerHTML=z[0]+'<small>'+mine+' / '+tot+' 살고 있어요</small>';e.appendChild(t);
+  const t=document.createElement('div');t.className='ml';t.innerHTML=z[0]+'<small>'+mine+' / '+tot+'</small>';e.appendChild(t);
   e.onclick=()=>{isZ=k;goTab(4);setTab(3)};l.appendChild(e)});
  const p=pos(N-1),e=document.createElement('div');e.className='mn lk soon';e.style.left=p.x+'%';e.style.top=p.y+'px';
  e.innerHTML='<div class="mi"><span style="font-size:30px;font-weight:900;color:#0b4560">?</span></div><div class="ml"><small>준비중</small></div>';e.onclick=()=>gtoast('준비 중이에요!');l.appendChild(e);
@@ -2314,7 +2314,7 @@ function islInit(){acA=null;if(fedZ!=isZ){fedV={};fedZ=isZ}isCv=$("isc");isG=isC
  const e=$("ism"),mv=Object.keys(isl.in).length;
  if(!isAn.length&&!Object.values(PARENT).includes(isZ)){e.style.display="block";e.style.top=isZ==7?"26%":"";e.innerHTML=!gotN()?'아직 동물이 없어요<br><small>레벨을 클리어하면 도감에 모은 동물이 생겨요</small>':!mv?'아직 동물이 없어요<br><small>오른쪽 위 "입양"을 눌러 주세요</small>':'아직 동물이 없어요<br><small>오른쪽 위 "입양"을 눌러 주세요</small>'}else e.style.display="none";
  islHead()}
-function islHead(){const n=gotN();$("isk").textContent='🐾 '+n+'/'+PETN;$("ish2").textContent='💗 '+hearts;
+function islHead(){const n=gotN();$("isk").textContent='';$("ish2").textContent='💗 '+hearts;
  const cnt=[0,0,0,0,0,0,0,0];for(const i in isl.in)if(isl.in[i])cnt[zoneOf(+i)]++;
  $("izt").innerHTML='';if(isZ==5||(isZ>=9&&isZ<16)){const pz=PARENT[isZ]||0,b=document.createElement('button');b.textContent=pz==1?'농장으로':'집으로';b.className='on';b.onclick=()=>{isZ=pz;islInit()};$("izt").appendChild(b)};if(!(isZ==5||(isZ>=9&&isZ<16))){const e=document.createElement('button');e.textContent='나가기';e.onclick=()=>goTab(3);$("izt").appendChild(e)}
  const f=$("isf"),has=zoneN()>0;{const hu=Object.keys(isl.in).filter(k=>isl.in[k]&&zoneOf(+k)==isZ&&!fedOn(+k)).length;f.textContent='먹이'}const own=ANIM.some((q,i)=>zoneOf(i)==isZ);{const iv=$("isv");if(iv){iv.classList.toggle('dis',own&&!ANIM.some((q,i)=>got[i]&&!isl.in[i]&&zoneOf(i)==isZ));iv.style.visibility=own?'':'hidden';iv.style.pointerEvents=own?'':'none'}}f.className=has?'':'dis';f.style.display=own?'':'none';const gb=$("isg");gb.style.display=own?'':'none';gb.className=has&&(giftCand().length||giftWait())?'':'dis';alignIsv()}
