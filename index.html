@@ -2748,38 +2748,21 @@ function loveLayers(n,sp){if(LVC[n]&&LVC[n].sp==sp)return LVC[n];const q=LOVE[n]
  if(q.tl){const [bx,[x0,y0,x1,y1]]=q.tl,t=pxCv(W,H),gt=t.getContext('2d'),gb=b.getContext('2d'),I=gb.getImageData(0,0,W,H),J=gt.createImageData(W,H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=(y*W+x)*4,out=x>bx;if(out||(x>=x0&&x<=x1&&y>=y0&&y<=y1))for(let z=0;z<4;z++)J.data[k+z]=I.data[k+z];if(out)I.data[k+3]=0}gb.putImageData(I,0,0);gt.putImageData(J,0,0);o.t=t}
  if(n=='고양이'){const gb=o.b.getContext('2d');o.p=[[13,79,21],[39,79,20]].map(([x,y,w])=>{const c=pxCv(w,H-y);c.getContext('2d').drawImage(b,x,y,w,H-y,0,0,w,H-y);return{c,x,y}});for(const q of o.p)gb.clearRect(q.x,q.y+2,q.c.width,H)}
  return LVC[n]=o}
-function loveStep(a,dt,tt){const n=ANIM[a.i].n,q=LOVE[n];if(a.tq){const by=a.tq;a.tq=0;if(a.tn==2||a.nap>0||a.bu>0)return;a.lcn=tt-(a.llt||-9)<3.2?(a.lcn||0)+(by>1?3:1):by>1?3:1;a.llt=tt;if(a.lq==2)a.l9=Math.min(a.l9,q.T[1]-1.6);else if(a.lcn>=3){a.lq=2;a.l9=0;a.lcn=0;a.lx0=a.x;a.lw=0;sfxPop(700)}else if(a.lq==1)a.l9=Math.min(a.l9,.5);else{a.lq=1;a.l9=0;a.lw=0}}
+function loveStep(a,dt,tt){const n=ANIM[a.i].n,q=LOVE[n];if(a.tq){const by=a.tq;a.tq=0;if(a.tn==2||a.nap>0||a.bu>0)return;a.lcn=tt-(a.llt||-9)<3.2?(a.lcn||0)+(by>1?3:1):by>1?3:1;a.llt=tt;if(a.lq==2)a.l9=Math.min(a.l9,q.T[1]-1.6);else if(a.lcn>=3){a.lq=2;a.l9=0;a.lcn=0;a.lx0=a.x;a.jp=null;a.lw=0;sfxPop(700)}else if(a.lq==1)a.l9=Math.min(a.l9,.5);else{a.lq=1;a.l9=0;a.lw=0}}
  if(!a.lq)return;hold0(a);a.ea=null;a.fe=0;a.l9+=dt;const t=a.l9,T=q.T[a.lq-1],h=a.sp.height*isSc;a.lw-=dt;
  if(a.lw<=0&&t<T-.7){a.lw=a.lq==2?.62:.9;const sd=a.lwd=-(a.lwd||1);isP.push({x:a.x+sd*(a.sp.width*.42+8)*isSc,y:a.y-h*(a.lq==2&&(n=='강아지'||n=='기니피그')?.75:.8),vx:sd*9*isSc,vy:-16*isSc,g:0,t:0,d:1.5,s:(a.lq==2?17:14)*isSc,c:'#e0608a',k:'z',z:tr(q.w)});if(a.lq==2)heart(a.x+(Math.random()-.5)*40*isSc,a.y-h)}
  if(n=='페럿'&&a.lq==2){const m=isW*.14,x0=Math.max(isW*.12+m*.5,Math.min(isW*.88-m*.5,a.lx0)),u=Math.max(0,Math.min(1,t/.4))*Math.max(0,Math.min(1,(T-t)/.4)),w=Math.sin(t*2.6);a.x+=(x0+w*m*.5*u-a.x)*Math.min(1,dt*9);a.hop=Math.abs(Math.sin(t*9))*9*isSc*u}
+ // 강아지: 이쪽저쪽 옆으로 폴짝폴짝. a.jp={t 지난 시간,s 방향,x0,x1} 웅크리기 .13초 → 공중 .4초 → 착지 .12초, 끝은 가운데로
+ if(n=='강아지'&&a.lq==2){const d=isW*.13,c=Math.max(isW*.14+d,Math.min(isW*.86-d,a.lx0));let j=a.jp;if(!j&&t>.3||j&&j.t>=.65&&(!j.e||t<T-1.05)){const e=j&&t>T-1.05,sd=j?-j.s:a.lx0<isW*.5?1:-1,x1=e?c:c+sd*d;j=a.jp={t:j?j.t-.65:0,s:Math.sign(x1-a.x)||sd,x0:a.x,x1,e}}if(j){j.t+=dt;const v=Math.max(0,Math.min(1,(j.t-.13)/.4));a.x=j.x0+(j.x1-j.x0)*v;a.hop=Math.sin(v*Math.PI)*(j.e?17:27)*isSc;j.v=v}}
  if(n=='기니피그'&&a.lq==2&&t>T-.5)a.hop=Math.sin(Math.min(1,(t-(T-.5))/.42)*Math.PI)*20*isSc;
  if(t>=T){a.lq=0;a.hop=0;a.wait=1.2}}
-// 강아지 빙글빙글: 머리·귀·얼굴·몸·꼬리를 나눠 둥근 몸에 붙은 것처럼 옆으로 돌림(앞→옆→뒤→옆→앞)
-let dgL=null;
-function dogSpinL(sp){if(dgL&&dgL.sp==sp)return dgL;const L=loveLayers('강아지',sp),W=sp.width,H=sp.height,rd=c=>c.getContext('2d').getImageData(0,0,W,H).data,A=rd(L.h),B=rd(L.b),o={sp,t:L.t},Y=[255,232,26,255],mk={};for(const k of['el','er','hd','fc','bd','bl'])mk[k]=pxCv(W,H).getContext('2d').createImageData(W,H);const put=(k,p,c)=>{for(let i=0;i<4;i++)mk[k].data[p*4+i]=c[i]};
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x,a=[A[p*4],A[p*4+1],A[p*4+2],A[p*4+3]],b=[B[p*4],B[p*4+1],B[p*4+2],B[p*4+3]];
-  if(a[3]>100){const inn=Math.hypot((x-41.5)/23.2,(y-22.8)/19.8)<=1,yl=a[0]>230&&a[1]>200&&a[2]<90;if((x<=21||x>=62)&&Math.hypot((x-41.5)/25.6,(y-23)/22.3)>1)put(x<42?'el':'er',p,a);else{put('hd',p,inn||y>=42&&Math.abs(x-42)<7&&y<44?Y:y>=44?[0,0,0,0]:a);if((inn||(y>40&&Math.abs(x-42)<6))&&!yl&&x>26&&x<58)put('fc',p,a)}}
-  if(b[3]>100){const f=x>=29&&x<=55&&y>=42,yl=b[0]>230&&b[1]>200&&b[2]<90,keep=y>=70&&b[0]<80;put('bd',p,x>=59&&y>=57&&y<=70?(x>=65?[34,36,43,255]:Y):f&&!keep?(y<45?[34,36,43,255]:Y):b);if(f&&!yl&&!keep)put('bl',p,b)}}
- for(const k in mk){o[k]=pxCv(W,H);o[k].getContext('2d').putImageData(mk[k],0,0)}return dgL=o}
-function dogSpin(g,a,t,T){const L=dogSpinL(a.sp),s=isSc,W=a.sp.width*s,H=a.sp.height*s,v=Math.max(0,Math.min(1,(t-.25)/(T-.55))),th=2*Math.PI*3*(v<.12?v*v/.24:v>.88?1.0-(1-v)*(1-v)/.24-.12+0:v-.06)/.88,S=Math.sin(th),C=Math.cos(th),X=x=>x*s-W/2,Yy=y=>y*s-H,im=(c,dx)=>g.drawImage(c,-W/2+dx*s,-H,W,H),K='#22242b',bob=-Math.abs(Math.sin(th*2))*2*s;
- g.save();g.translate(0,bob);
- // 꼬리: 몸 오른쪽 뒤(130도)에 붙음
- const ta=2.27+th,tx=Math.sin(ta)/Math.sin(2.27),tail=()=>{const k=Math.abs(tx)<.22?.22*(tx<0?-1:1):tx;g.save();g.translate(X(42)+24*tx*s,Yy(64));g.rotate(Math.sin(t*26)*.16);g.scale(k,1);g.translate(-X(66),-Yy(64));g.drawImage(L.t,-W/2,-H,W,H);g.restore()};
- const over=(c,cx,r,clip,sh)=>{if(C<.08)return;g.save();g.beginPath();clip();g.clip();g.translate(X(cx)+r*S*s,0);g.scale(C,1);g.translate(-X(cx),0);g.drawImage(c,-W/2,-H,W,H);g.restore()};
- const ear=(c,az)=>{const q=az+th,r=Math.sin(q)/Math.sin(az),c0=41.5+31*Math.sin(az);g.save();g.translate(X(41.5+30.5*Math.sin(q)),0);g.scale((r<0?-1:1)*Math.max(.72,Math.abs(r)),1);g.translate(-X(c0),0);g.drawImage(c,-W/2,-H,W,H);g.restore()},el=Math.cos(-Math.PI/2+th),er=Math.cos(Math.PI/2+th);
- const front=Math.cos(ta)>0;if(!front)tail();im(L.bd,0);over(L.bl,42,18,()=>g.ellipse(X(42),Yy(60),23*s,20*s,0,0,7));if(front)tail();
- if(el<0)ear(L.el,-Math.PI/2);if(er<0)ear(L.er,Math.PI/2);
- if(C>-.45&&C<.75){const mx=X(41.5)+23*S*s,my=Yy(32),d=S>0?1:-1;g.fillStyle=K;g.beginPath();g.ellipse(mx,my,10.5*s,9.5*s,0,0,7);g.fill();g.fillStyle='#fffaf0';g.beginPath();g.ellipse(mx,my,8.2*s,7.2*s,0,0,7);g.fill();g.fillStyle=K;g.beginPath();g.ellipse(mx+d*7.5*s,my-5*s,4.4*s,3.8*s,0,0,7);g.fill()}
- im(L.hd,0);over(L.fc,41.5,20,()=>g.ellipse(X(41.5),Yy(24),23.4*s,21*s,0,0,7));
- if(el>=0)ear(L.el,-Math.PI/2);if(er>=0)ear(L.er,Math.PI/2);g.restore()}
 function loveDraw(g,a,tt){const n=ANIM[a.i].n,q=LOVE[n],L=loveLayers(n,a.sp),s=isSc,W=a.sp.width*s,H=a.sp.height*s,t=a.l9,T=q.T[a.lq-1],two=a.lq==2,cl=v=>Math.max(0,Math.min(1,v)),E2=v=>v*v*(3-2*v),u=E2(cl(t/.35))*E2(cl((T-t)/.35)),P=(x,y)=>[x*s-W/2,y*s-H];
- let hx=0,hy=0,hr=0,tr0=0,sx=1,sy=1,ts=1;
+ let jr=0,hx=0,hy=0,hr=0,tr0=0,sx=1,sy=1,ts=1;
  let sk=0;if(n=='고양이'){sk=Math.sin(t*1.9)*.035*u;hy=1.2*u;sy=1+Math.sin(t*3.8)*.012*u;tr0=(-.12+Math.sin(t*3)*.14)*u;sx=1+Math.sin(t*46)*.006*u}
- else if(n=='강아지'){hy=Math.sin(t*15)*1.1*u;hr=Math.sin(t*3)*.06*u;tr0=Math.sin(t*24)*.3*u-.06*u}
+ else if(n=='강아지'){hy=Math.sin(t*15)*1.1*u;hr=Math.sin(t*3)*.06*u;tr0=Math.sin(t*24)*.3*u-.06*u;const j=two&&a.jp;if(j&&j.t<.65){const v=j.v||0,q=j.t<.13?j.t/.13:v<1?Math.max(0,1-v*6):Math.sin(cl((j.t-.53)/.12)*Math.PI),up=Math.sin(v*Math.PI)*(v<1?1:0);sy=1-.13*q+.07*up;sx=1+.09*q-.04*up;jr=j.s*flipX(a)*.17*Math.cos(v*Math.PI*.8)*up;hr=-jr*.5;hy=(v>.5&&v<1?-2.4*up:1.5*q)}}
  else if(n=='기니피그'){const m=two?u:u*.3,w=Math.sin(t*44)*.006*u;sx=1+.24*m+w;sy=1-.3*m-w;hy=(two?7:3)*u;if(two&&t>T-.5){sx=1+.05*u;sy=1}}
  else{sk=Math.sin(t*(two?7:3))*(two?.06:.035)*u;hy=1*u;tr0=Math.sin(t*(two?14:6))*.12*u;if(two){sy=1+Math.sin(t*18)*.05*u;ts=1+.18*u}}
- if(n=='강아지'&&two&&t>.25&&t<T-.3){dogSpin(g,a,t,T);return}
- g.save();g.transform(1,0,-sk,1,0,0);g.scale(sx,sy);
+ g.save();if(jr){g.translate(0,-H*.4);g.rotate(jr);g.translate(0,H*.4)}g.transform(1,0,-sk,1,0,0);g.scale(sx,sy);
  if(0){const r=E2(cl(t/.5))*E2(cl((T-t)/.45));g.translate(0,-W*.375*r);g.rotate(-(1.42+Math.sin(t*5)*.07)*r);g.translate(0,H*.5*r)}
  if(L.t){const p=P(...q.tl[2]);g.save();g.translate(...p);g.rotate(tr0);g.scale(ts,ts);g.translate(-p[0],-p[1]);g.drawImage(L.t,-W/2,-H,W,H);g.restore()}
  g.drawImage(L.b,-W/2,-H,W,H);
