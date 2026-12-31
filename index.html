@@ -373,7 +373,7 @@ html,body{touch-action:pan-x pan-y}
 #top{justify-content:space-between;align-items:flex-start;gap:0}
 #top #ibs{flex:none;width:61px;margin:0;align-self:flex-start;align-items:flex-end;padding:0 5px 0 0;justify-content:flex-end}
 #top #ibs .ib{width:46px!important;height:46px!important}#top #ibs .ib>svg{width:37px;height:37px}
-#st{padding:0 4px}#sc{font-size:16px;font-weight:800;color:#1d5c52}
+#st{padding:0 4px}#sc{font-size:14px;font-weight:600;color:#1d5c52}#top #ibs .ib i{width:auto;min-width:17px;height:17px;padding:0 2px;border-radius:9px}
 </style></head><body>
 <canvas id="sea"></canvas><div id="bubs"></div><div id="app">
  <div id="tp"><button id="hb" aria-label="홈">🏠</button><span id="lv"></span><span id="pwl"></span><span id="co"></span></div>
@@ -957,7 +957,8 @@ function gen1(n,bias){LQ=LQ0&&LQ0.slice();const occ=new Set(),cs=[];for(let t=0;
   const c={d,L,x,y};const cl=cells(c);if(cl.some(i=>occ.has(i))||ahead(c).some(i=>occ.has(i)))continue;cl.forEach(i=>occ.add(i));cs.push(c);useL(L)}return cs}
 function gen(n,bias=0){if(!bias){LQ=LQ0&&LQ0.slice();const occ=new Set(),cs=[];for(let t=0;t<8000&&cs.length<n;t++){const d="UDLR"[rnd(4)],L=pickL(),h=d=="L"||d=="R",c={d,L,x:rnd(C-(h?L-1:0)),y:rnd(R-(h?0:L-1))};const cl=cells(c);if(cl.some(i=>occ.has(i))||ahead(c).some(i=>occ.has(i)))continue;cl.forEach(i=>occ.add(i));cs.push(c);useL(L)}return cs}
  let best=null,bs=1e9;for(let a=0;a<25;a++){const cs=gen1(n,bias),sc=peel(cs)*10-cs.filter(c=>{const o=new Set(cs.flatMap(cells));return ahead(c).every(i=>!o.has(i))}).length*100/Math.max(1,cs.length);if(sc<bs){bs=sc;best=cs}}return best}
-function genP(n,bias){const want={2:0,3:0,4:0};(LQ0||[]).forEach(l=>want[l]++);let best=null,bs=1e9;const cx=C/2,cy=R/2;
+const HID=()=>!wld&&lv>=3;
+function genP(n,bias){if(HID())bias=.45;const want={2:0,3:0,4:0};(LQ0||[]).forEach(l=>want[l]++);let best=null,bs=1e9;const cx=C/2,cy=R/2;
  for(let a=0;a<14;a++){const occ=new Set(),cs=[],T=1500;for(let t=0;t<T;t++){const L=t<T*.75?pickL0():2;let d="UDLR"[rnd(4)];const h=d=="L"||d=="R",x=rnd(C-(h?L-1:0)),y=rnd(R-(h?0:L-1)),mx=x+(h?L/2:.5),my=y+(h?.5:L/2);
    if(Math.max(Math.abs(mx-cx)/cx,Math.abs(my-cy)/cy)>.22+1.1*t/T)continue;
    if(Math.random()<bias){const ds=h?[["L",x],["R",C-x-L]]:[["U",y],["D",R-y-L]];ds.sort((p,q)=>p[1]-q[1]);d=ds[0][0]}
@@ -965,7 +966,7 @@ function genP(n,bias){const want={2:0,3:0,4:0};(LQ0||[]).forEach(l=>want[l]++);l
   const cnt={2:0,3:0,4:0};cs.forEach(c=>cnt[c.L]++);
   while(cs.length>n){let i=rnd(cs.length);for(let q=0;q<40&&cnt[cs[i].L]<=want[cs[i].L];q++)i=rnd(cs.length);cnt[cs[i].L]--;cs.splice(i,1)}
   const o=new Set(cs.flatMap(cells));let hole=0;for(let y=0;y<R-2;y++)for(let x=0;x<C-2;x++){let e=0;for(let j=0;j<9;j++)if(!o.has((y+(j/3|0))*C+x+j%3))e++;if(e>=8)hole++}
-  const sc=(n-cs.length)*6+hole*3+peel(cs)*8-cs.filter(c=>ahead(c).every(i=>!o.has(i))).length*100/Math.max(1,cs.length);if(sc<bs){bs=sc;best=cs}}
+  const sc=(n-cs.length)*6+hole*3+(HID()?Math.abs(cs.filter(c=>ahead(c).every(i=>!o.has(i))).length/Math.max(1,cs.length)-.42)*150+(peel(cs)>90?999:0):peel(cs)*8-cs.filter(c=>ahead(c).every(i=>!o.has(i))).length*100/Math.max(1,cs.length));if(sc<bs){bs=sc;best=cs}}
  return best}
 const pickL0=()=>{if(LQ0&&LQ0.length)return LQ0[rnd(LQ0.length)];const r=Math.random();return r<WL[0]?2:r<WL[0]+WL[1]?3:4};
 function lay(cs){let al=cs.slice(),r=0;while(al.length){const o=new Set(al.flatMap(cells)),f=al.filter(c=>ahead(c).every(i=>!o.has(i)));if(!f.length)break;f.forEach(c=>c.ly=r);al=al.filter(c=>f.indexOf(c)<0);r++}}
@@ -973,6 +974,28 @@ function mixK(cs,ns){lay(cs);const by={};cs.forEach(c=>(by[c.k]=by[c.k]||[]).pus
  for(const k in by){const P=px[k],m=by[k].length;by[k].forEach((c,j)=>it[c.L].push({k,z:-(P[Math.min(P.length-1,((m-j-.5)/m*P.length)|0)]/W)/H*3+Math.random()*ns}))}
  for(const L of[2,3,4]){const b=cs.filter(c=>c.L==L).sort((p,q)=>p.ly-q.ly||Math.random()-.5),q=it[L].sort((p,q)=>p.z-q.z);b.forEach((c,i)=>c.k=q[i].k)}
  cs.sort((p,q)=>p.ly-q.ly)}
+function mixH(cs){if(!HID()){mixK(cs,2.5);return}mixK(cs,3);const need=new Set(Object.keys(px).filter(k=>px[k].some(p=>p>=W*(H-3))));
+ const SN={},sn=k=>SN[k]!=null?SN[k]:(SN[k]=px[k].slice().sort((p,q)=>q-p)[px[k].length*.15|0]/W);
+ const fr=cs.filter(c=>c.ly==0&&need.has(c.k)).sort(()=>Math.random()-.5);
+ fr.slice(need.size>1?2:4).forEach(c=>{const b=cs.filter(e=>e.L==c.L&&e.ly==1&&!need.has(e.k));if(b.length){b.sort((p,q)=>sn(q.k)-sn(p.k));const e=b[rnd(Math.ceil(b.length*.35))],k=c.k;c.k=e.k;e.k=k}});cs.sort((p,q)=>p.ly-q.ly)}
+function simD(cs,cap,lim){const N=cs.length,at=new Map(),alive=new Uint8Array(N).fill(1);cs.forEach((c,i)=>cells(c).forEach(j=>at.set(j,i)));
+ const bl=cs.map(c=>[...new Set(ahead(c).map(j=>at.get(j)).filter(j=>j!==undefined))]),K={},kn=[];cs.forEach(c=>{if(K[c.k]==null){K[c.k]=kn.length;kn.push(c.k)}});const ck=cs.map(c=>K[c.k]),nk=kn.length;
+ const col=[];let left=0;for(let x=0;x<W;x++){const a=[];for(let y=H-1;y>=0;y--){const g=sand[y*W+x];if(g){a.push(K[g]);left++}}col.push(a)}
+ let dock=[],dyn=0,ex=new Uint8Array(nk);
+ const relax=()=>{for(let r=0,m=true;m&&r<60;r++){m=false;for(let q=0;q<W;q++){const x=r&1?W-1-q:q,h=col[x].length,l=x?col[x-1].length:999,g=x<W-1?col[x+1].length:999;if(h-Math.min(l,g)>=2){col[l<=g?x-1:x+1].push(col[x].pop());m=true}}}};
+ const see=()=>{ex.fill(0);for(let x=0;x<W;x++){const a=col[x];for(let j=0;j<3&&j<a.length;j++)ex[a[j]]=1}};
+ const chain=i=>{const S=new Set(),st=[i];while(st.length){const x=st.pop();if(S.has(x))continue;S.add(x);if(S.size>12)return null;for(const y of bl[x])if(alive[y])st.push(y)}return S};
+ const go=force=>{const fr=MAXS-dock.length;if(fr<=0)return false;const dk=new Uint8Array(nk);dock.forEach(d=>dk[d.k]++);let best=null,bs=1e9;for(let i=0;i<N;i++){if(!alive[i]||!ex[ck[i]]||dk[ck[i]]>=2)continue;const S=chain(i);if(!S)continue;let bad=0;S.forEach(x=>{if(!ex[ck[x]])bad++});if(bad>=fr&&!force)continue;const v=bad*3+dk[ck[i]]*2+S.size*.1+(i%7)*.03;if(v<bs){bs=v;best=S}}
+  let g=-1;if(best){for(const x of best)if(!bl[x].some(y=>alive[y])){g=x;break}}else if(force){for(let i=0;i<N&&g<0;i++)if(alive[i]&&!bl[i].some(y=>alive[y]))g=i}
+  if(g<0)return false;alive[g]=0;dock.push({k:ck[g],n:cap[g]});return true};
+ for(let r=0;r<3000&&left>0;r++){see();for(let j=0;j<5&&go(false);j++);let took=0;
+  for(const d of dock)for(let x=0;x<W&&d.n>0;x++){const a=col[x];for(let j=0;j<3&&j<a.length;j++)if(a[j]==d.k){a.splice(j,1);d.n--;left--;took++;break}}
+  dock=dock.filter(d=>d.n>0);if(took){relax();continue}
+  if(dock.length<MAXS&&go(true))continue;if(!dock.length)break;
+  dyn++;if(dyn>lim)return dyn;dock.sort((p,q)=>p.n-q.n);const d=dock[0];for(let x=0;x<W&&d.n>0;x++){const a=col[x];for(let j=0;j<a.length&&d.n>0;)if(a[j]==d.k){a.splice(j,1);d.n--;left--}else j++}dock.shift();relax()}
+ return dyn}
+function mixB(cs){if(!HID()){mixK(cs,2.5);return}let bk=null,bd=99;const t0=performance.now();for(let a=0;a<14&&bd>0;a++){if(a>2&&performance.now()-t0>260)break;mixH(cs);const d=simD(cs,capC(cs),bd-1);if(d<bd){bd=d;bk=cs.map(c=>[c,c.k])}}if(bk){bk.forEach(q=>q[0].k=q[1]);cs.splice(0,cs.length,...bk.map(q=>q[0]))}}
+function capC(cs){const acc={},tl={};cs.forEach(c=>tl[c.k]=(tl[c.k]||0)+c.L);return cs.map(c=>{const a=acc[c.k]||0,P=px[c.k].length;acc[c.k]=a+c.L;return Math.floor((a+c.L)*P/tl[c.k])-Math.floor(a*P/tl[c.k])})}
 function gen0(n){
  for(let a=0;a<400;a++){
   const tgt=Math.max(6,n-Math.floor(a/40)),occ=new Set(),cs=[];
@@ -1018,7 +1041,7 @@ function start(){stBegin();pendC=0;setTrack((wld?wld.j:lv)%TRK.length);
  for(let i=sm0;i<cars.length;i++){let b=ks[0];ks.forEach(k=>{if(px[k].length/cnt[k]>px[b].length/cnt[b])b=k});cnt[b]++}
  const list=[];ks.forEach(k=>{for(let i=0;i<cnt[k];i++)list.push(k)});
  for(let i=list.length-1;i>0;i--){const j=rnd(i+1);[list[i],list[j]]=[list[j],list[i]]}
-  if(!plan)cars.forEach((c,i)=>c.k=list[i]);mixK(cars,2.5);const acc={},tl={};cars.forEach((c,i)=>{;tl[c.k]=(tl[c.k]||0)+c.L});
+  if(!plan)cars.forEach((c,i)=>c.k=list[i]);mixB(cars);const acc={},tl={};cars.forEach((c,i)=>{;tl[c.k]=(tl[c.k]||0)+c.L});
  cars.forEach(c=>{const k=c.k,a=acc[k]||0,P=px[k].length;
   c.cap=Math.floor((a+c.L)*P/tl[k])-Math.floor(a*P/tl[k]);c.got=0;c.vis=0;c.ac=0;acc[k]=a+c.L;c.s=0;c.m=0;c.sh=0});
  lost=false;idle=0;paused=false;dirty=new Set();fx=[];fx2=[];ft=0;RT=1;thaw=false;$("ev").style.display="none";out=[];pend=[];parts=[];queue=[];MAXS=5;mode=null;$("cp").style.display="none";job=null;won=false;$("ov").style.display="none";
@@ -1387,7 +1410,7 @@ const HT=()=>'';// 하트는 없앰(v680). hearts는 옛 저장을 코인으로 
 // 구한 동물은 모두 자기 집에 삶(무료)
 function inSync(){for(let i=0;i<PETN;i++)if(got[i])isl.in[i]=1}
 const COI='<svg class=\"ti\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#ffc83d\" stroke=\"#c98a0b\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"6.3\" fill=\"none\" stroke=\"#e39a12\" stroke-width=\"1.8\"/><path d=\"M9.2 9.4a4 4 0 0 1 2.6-1.4\" stroke=\"#fff\" stroke-width=\"1.6\" fill=\"none\"/></svg>';
-function refresh(){saveSoon();const cd=coins-pendC;document.body.classList.toggle("c5",cd>9999);$("co").innerHTML=COI+cd+HT();$("hco").innerHTML=COI+cd+HT();$("shc").innerHTML=COI+cd+HT();$("dgh2").textContent="";$("sc").textContent="선착장 "+used()+"/"+MAXS;items.d|=0;$("ic_d").textContent=items.d>0?items.d:"+";}
+function refresh(){saveSoon();const cd=coins-pendC;document.body.classList.toggle("c5",cd>9999);$("co").innerHTML=COI+cd+HT();$("hco").innerHTML=COI+cd+HT();$("shc").innerHTML=COI+cd+HT();$("dgh2").textContent="";$("sc").textContent="선착장 "+used()+"/"+MAXS;items.d|=0;if(items.d>0)$("ic_d").textContent=items.d;else $("ic_d").innerHTML='<svg viewBox="0 0 10 10" width="9" height="9" style="display:block;flex:none;pointer-events:none"><path d="M5 1v8M1 5h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';}
 function useItem(k){if(ST)ST.i++;if(items[k]>0)items[k]--;else coins-=ITEM_C;stuckOff=false;queue.forEach(c=>c.laps=0);refresh()}
 function shake(){const fixed=queue.filter(c=>c.got>0),S=[...cars.filter(c=>c.s<2),...pend,...queue.filter(c=>c.got==0)];
  const cols=S.map(c=>c.k);for(let i=cols.length-1;i>0;i--){const j=rnd(i+1);[cols[i],cols[j]]=[cols[j],cols[i]]}
